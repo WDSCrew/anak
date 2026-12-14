@@ -348,7 +348,13 @@
     };
 
     const audioCache = {};
+    let currentAudio = null;
     function playAnimalSound(type) {
+      // Stop currently playing sound
+      if (currentAudio && currentAudio !== audioCache[type]) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
       if (!audioCache[type]) {
         audioCache[type] = new Audio(animalSounds[type]);
         audioCache[type].preload = 'auto';
@@ -356,6 +362,7 @@
       }
       const audio = audioCache[type];
       audio.currentTime = 0;
+      currentAudio = audio;
       audio.play().catch(() => {
         // Autoplay policy: user interaction required
         const btn = document.querySelector(`[data-sound="${type}"]`);
