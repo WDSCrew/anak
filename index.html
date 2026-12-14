@@ -48,6 +48,7 @@
     .menu-btn.colors { background: linear-gradient(135deg, #EF5350, #EC407A); }
     .menu-btn.shapes { background: linear-gradient(135deg, #66BB6A, #42A5F5); }
     .menu-btn.fruits { background: linear-gradient(135deg, #FF9800, #FF5722); }
+    .menu-btn.numbers { background: linear-gradient(135deg, #3F51B5, #5C6BC0); }
     .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -62,7 +63,8 @@
     .animal-grid,
     .color-grid,
     .shape-grid,
-    .fruit-grid {
+    .fruit-grid,
+    .number-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
@@ -73,7 +75,8 @@
     /* Unified Card Style (like Animals) */
     .animal-card,
     .shape-card,
-    .fruit-card {
+    .fruit-card,
+    .number-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -81,12 +84,15 @@
     .animal-card:active { transform: scale(0.95); border-color: #FFD54F; }
     .shape-card:active { transform: scale(0.95); border-color: #66BB6A; }
     .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
+    .number-card:active { transform: scale(0.95); border-color: #3F51B5; }
     .animal-emoji,
     .shape-emoji,
-    .fruit-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .fruit-emoji,
+    .number-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .animal-name,
     .shape-name,
-    .fruit-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .fruit-name,
+    .number-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
     .animal-sound,
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
@@ -128,6 +134,7 @@
       <button class="menu-btn colors" data-screen="colors">🎨<span>Warna</span></button>
       <button class="menu-btn shapes" data-screen="shapes">🔷<span>Bentuk</span></button>
       <button class="menu-btn fruits" data-screen="fruits">🍎<span>Buah</span></button>
+      <button class="menu-btn numbers" data-screen="numbers">1️⃣<span>Angka</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -170,6 +177,16 @@
       <div style="width:50px"></div>
     </div>
     <div class="fruit-grid" id="fruitGrid"></div>
+  </div>
+
+  <!-- Numbers Screen -->
+  <div class="screen" id="numbers">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">1️⃣ Angka-Angka</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="number-grid" id="numberGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -225,6 +242,19 @@
       { emoji: '🍒', name: 'Ceri', color: 'Merah' },
       { emoji: '🫐', name: 'Blueberry', color: 'Biru' },
       { emoji: '🍑', name: 'Persik', color: 'Pink/Jingga' }
+    ];
+
+    const numbers = [
+      { emoji: '1️⃣', name: 'Satu', count: '🍎' },
+      { emoji: '2️⃣', name: 'Dua', count: '🍎🍎' },
+      { emoji: '3️⃣', name: 'Tiga', count: '🍎🍎🍎' },
+      { emoji: '4️⃣', name: 'Empat', count: '🍎🍎🍎🍎' },
+      { emoji: '5️⃣', name: 'Lima', count: '🍎🍎🍎🍎🍎' },
+      { emoji: '6️⃣', name: 'Enam', count: '🍎🍎🍎🍎🍎🍎' },
+      { emoji: '7️⃣', name: 'Tujuh', count: '🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '8️⃣', name: 'Delapan', count: '🍎🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '9️⃣', name: 'Sembilan', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '🔟', name: 'Sepuluh', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎' }
     ];
 
     function speak(text) {
@@ -317,6 +347,20 @@
         showCelebration(f.emoji);
       });
       fruitGrid.appendChild(card);
+    });
+
+    // Render Numbers
+    const numberGrid = document.getElementById('numberGrid');
+    numbers.forEach(n => {
+      const card = document.createElement('div');
+      card.className = 'number-card';
+      card.innerHTML = `<span class="number-emoji">${n.emoji}</span><div class="number-name">${n.name}</div><div class="animal-sound">${n.count}</div>`;
+      card.addEventListener('click', () => {
+        speak(n.name);
+        setTimeout(() => speak(n.count.replace(/🍎/g, 'apel ').trim()), 500);
+        showCelebration(n.emoji);
+      });
+      numberGrid.appendChild(card);
     });
 
     // Floating bubbles
