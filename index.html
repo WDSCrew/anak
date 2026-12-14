@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Dunia Anak - Main Bersama</title>
+  <title>Dunia Anak - Main Bersama Hafsya</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -41,7 +41,7 @@
     .menu-btn.animals { background: linear-gradient(135deg, #FFD54F, #FFA726); }
     .menu-btn.colors { background: linear-gradient(135deg, #EF5350, #EC407A); }
     .menu-btn.shapes { background: linear-gradient(135deg, #66BB6A, #42A5F5); }
-    .menu-btn.sounds { background: linear-gradient(135deg, #AB47BC, #7E57C2); }
+    .menu-btn.fruits { background: linear-gradient(135deg, #FF9800, #FF5722); }
     .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -79,14 +79,17 @@
     .shape-svg { width: 80px; height: 80px; margin: 0 auto; }
     .shape-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; margin-top: 0.5rem; }
     
-    /* Sounds - Musical buttons */
-    .sound-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-    .sound-btn {
-      aspect-ratio: 1; border: none; border-radius: 20px; font-size: 3rem;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
-      transition: all 0.05s; background: white;
+    /* Fruits */
+    .fruit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .fruit-card {
+      background: white; border-radius: 20px; padding: 1.5rem; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
+      transition: all 0.15s;
     }
-    .sound-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1); }
+    .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
+    .fruit-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .fruit-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
     /* Celebration */
     .celebration { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; pointer-events: none; z-index: 100; opacity: 0; transition: opacity 0.3s; }
@@ -111,13 +114,13 @@
   <div class="screen active" id="home">
     <div class="home-header">
       <h1>🌈 Dunia Anak</h1>
-      <p style="color:#666; font-size:1.1rem;">Main & Belajar Bersama</p>
+      <p style="color:#666; font-size:1.1rem;">Main dan belajar bersama Hafsya</p>
     </div>
     <div class="menu-grid">
       <button class="menu-btn animals" data-screen="animals">🐄<span>Hewan</span></button>
       <button class="menu-btn colors" data-screen="colors">🎨<span>Warna</span></button>
       <button class="menu-btn shapes" data-screen="shapes">🔷<span>Bentuk</span></button>
-      <button class="menu-btn sounds" data-screen="sounds">🎵<span>Suara</span></button>
+      <button class="menu-btn fruits" data-screen="fruits">🍎<span>Buah</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -152,14 +155,14 @@
     <div class="shape-grid" id="shapeGrid"></div>
   </div>
 
-  <!-- Sounds Screen -->
-  <div class="screen" id="sounds">
+  <!-- Fruits Screen -->
+  <div class="screen" id="fruits">
     <div class="activity-header">
       <button class="back-btn" data-back="home">⬅</button>
-      <h2 class="activity-title">🎵 Suara Lucu</h2>
+      <h2 class="activity-title">🍎 Buah-Buahan</h2>
       <div style="width:50px"></div>
     </div>
-    <div class="sound-grid" id="soundGrid"></div>
+    <div class="fruit-grid" id="fruitGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -202,40 +205,20 @@
       { name: 'Panah', svg: '<polygon points="40,5 55,5 55,35 75,35 40,65 5,35 25,35 25,5" fill="#74B9FF"/>' }
     ];
 
-    const sounds = [
-      { emoji: '👏', name: 'Tepuk', freq: [523, 659, 784] },
-      { emoji: '🔔', name: 'Bel', freq: [1047, 1319, 1568] },
-      { emoji: '🎉', name: 'Hore', freq: [784, 880, 988, 1047] },
-      { emoji: '🐦', name: 'Burung', freq: [1568, 1319, 1568, 1760] },
-      { emoji: '🚗', name: 'Mobil', freq: [262, 247, 233, 220] },
-      { emoji: '🎈', name: 'Balun', freq: [523, 587, 659, 698] },
-      { emoji: '💧', name: 'Air', freq: [784, 880, 988, 1047, 1175] },
-      { emoji: '⚡', name: 'Petir', freq: [2093, 1568, 2093, 1568] },
-      { emoji: '✨', name: 'Magic', freq: [1047, 1175, 1319, 1568, 1760] }
+    const fruits = [
+      { emoji: '🍎', name: 'Apel', color: 'Merah' },
+      { emoji: '🍌', name: 'Pisang', color: 'Kuning' },
+      { emoji: '🍇', name: 'Anggur', color: 'Ungu' },
+      { emoji: '🍊', name: 'Jeruk', color: 'Jingga' },
+      { emoji: '🍓', name: 'Stroberi', color: 'Merah' },
+      { emoji: '🥭', name: 'Mangga', color: 'Kuning/Jingga' },
+      { emoji: '🍉', name: 'Semangka', color: 'Hijau & Merah' },
+      { emoji: '🍍', name: 'Nanas', color: 'Kuning/Coklat' },
+      { emoji: '🥝', name: 'Kiwi', color: 'Coklat & Hijau' },
+      { emoji: '🍒', name: 'Ceri', color: 'Merah' },
+      { emoji: '🫐', name: 'Blueberry', color: 'Biru' },
+      { emoji: '🍑', name: 'Persik', color: 'Pink/Jingga' }
     ];
-
-    // Audio context for sounds
-    let audioCtx = null;
-    function initAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
-    function playTune(frequencies) {
-      initAudio();
-      const now = audioCtx.currentTime;
-      frequencies.forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.3, now + i * 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.3);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + i * 0.15);
-        osc.stop(now + i * 0.15 + 0.35);
-      });
-    }
 
     function speak(text) {
       if ('speechSynthesis' in window) {
@@ -264,7 +247,6 @@
 
     document.querySelectorAll('[data-screen]').forEach(btn => {
       btn.addEventListener('click', () => {
-        initAudio();
         showScreen(btn.dataset.screen);
         showCelebration('✨');
       });
@@ -316,18 +298,18 @@
       shapeGrid.appendChild(card);
     });
 
-    // Render Sounds
-    const soundGrid = document.getElementById('soundGrid');
-    sounds.forEach(s => {
-      const btn = document.createElement('button');
-      btn.className = 'sound-btn';
-      btn.textContent = s.emoji;
-      btn.setAttribute('aria-label', s.name);
-      btn.addEventListener('click', () => {
-        playTune(s.freq);
-        showCelebration(s.emoji);
+    // Render Fruits
+    const fruitGrid = document.getElementById('fruitGrid');
+    fruits.forEach(f => {
+      const card = document.createElement('div');
+      card.className = 'fruit-card';
+      card.innerHTML = `<span class="fruit-emoji">${f.emoji}</span><div class="fruit-name">${f.name}</div><div class="fruit-color">${f.color}</div>`;
+      card.addEventListener('click', () => {
+        speak(f.name);
+        setTimeout(() => speak(f.color), 500);
+        showCelebration(f.emoji);
       });
-      soundGrid.appendChild(btn);
+      fruitGrid.appendChild(card);
     });
 
     // Floating bubbles
