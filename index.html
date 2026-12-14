@@ -60,6 +60,8 @@
     .menu-btn.fruits { background: linear-gradient(135deg, #FF9800, #FF5722); }
     .menu-btn.numbers { background: linear-gradient(135deg, #3F51B5, #5C6BC0); }
     .menu-btn.family { background: linear-gradient(135deg, #E91E63, #AD1457); }
+    .menu-btn.foods { background: linear-gradient(135deg, #FF5722, #FF7043); }
+    .menu-btn.transport { background: linear-gradient(135deg, #2196F3, #42A5F5); }
     .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -102,7 +104,9 @@
     .shape-grid,
     .fruit-grid,
     .number-grid,
-    .family-grid {
+    .family-grid,
+    .food-grid,
+    .transport-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
@@ -115,7 +119,9 @@
     .shape-card,
     .fruit-card,
     .number-card,
-    .family-card {
+    .family-card,
+    .food-card,
+    .transport-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -125,16 +131,22 @@
     .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
     .number-card:active { transform: scale(0.95); border-color: #3F51B5; }
     .family-card:active { transform: scale(0.95); border-color: #E91E63; }
+    .food-card:active { transform: scale(0.95); border-color: #FF5722; }
+    .transport-card:active { transform: scale(0.95); border-color: #2196F3; }
     .animal-emoji,
     .shape-emoji,
     .fruit-emoji,
     .number-display,
-    .family-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .family-emoji,
+    .food-emoji,
+    .transport-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .animal-name,
     .shape-name,
     .fruit-name,
     .number-name,
-    .family-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .family-name,
+    .food-name,
+    .transport-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
 
     /* Number display - large styled numbers */
@@ -231,6 +243,8 @@
       <button class="menu-btn fruits" data-screen="fruits">🍎<span>Buah</span></button>
       <button class="menu-btn numbers" data-screen="numbers">1️⃣<span>Angka</span></button>
       <button class="menu-btn family" data-screen="family">👨‍👩‍👧‍👦<span>Keluarga</span></button>
+      <button class="menu-btn foods" data-screen="foods">🍔<span>Makanan</span></button>
+      <button class="menu-btn transport" data-screen="transport">🚌<span>Transportasi</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -317,6 +331,34 @@
       <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="family-grid" id="familyGrid"></div>
+  </div>
+
+  <!-- Foods Screen -->
+  <div class="screen" id="foods">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🍔 Makanan-Makanan</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="food-grid" id="foodGrid"></div>
+  </div>
+
+  <!-- Transport Screen -->
+  <div class="screen" id="transport">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🚌 Transportasi</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="transport-grid" id="transportGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -423,6 +465,52 @@
       { emoji: '👵', name: 'Nenek', en: 'Grandma' },
       { emoji: '👨‍🦳', name: 'Paman', en: 'Uncle' },
       { emoji: '👩‍🦳', name: 'Bibi', en: 'Auntie' }
+    ];
+
+    const foods = [
+      { emoji: '🍚', name: 'Nasi', en: 'Rice' },
+      { emoji: '🍜', name: 'Mie', en: 'Noodles' },
+      { emoji: '🍞', name: 'Roti', en: 'Bread' },
+      { emoji: '🥚', name: 'Telur', en: 'Egg' },
+      { emoji: '🥛', name: 'Susu', en: 'Milk' },
+      { emoji: '🧀', name: 'Keju', en: 'Cheese' },
+      { emoji: '🍗', name: 'Ayam Goreng', en: 'Fried Chicken' },
+      { emoji: '🍖', name: 'Daging', en: 'Meat' },
+      { emoji: '🐟', name: 'Ikan', en: 'Fish' },
+      { emoji: '🥦', name: 'Brokolis', en: 'Broccoli' },
+      { emoji: '🥕', name: 'Wortel', en: 'Carrot' },
+      { emoji: '🌽', name: 'Jagung', en: 'Corn' },
+      { emoji: '🍲', name: 'Sup', en: 'Soup' },
+      { emoji: '🥣', name: 'Bubur', en: 'Porridge' },
+      { emoji: '🥞', name: 'Pancake', en: 'Pancake' },
+      { emoji: '🍪', name: 'Kue Kering', en: 'Cookies' },
+      { emoji: '🍰', name: 'Kue', en: 'Cake' },
+      { emoji: '🍨', name: 'Es Krim', en: 'Ice Cream' },
+      { emoji: '🍩', name: 'Donat', en: 'Donut' },
+      { emoji: '🥪', name: 'Sandwich', en: 'Sandwich' }
+    ];
+
+    const transport = [
+      { emoji: '🚌', name: 'Bus', en: 'Bus' },
+      { emoji: '🚗', name: 'Mobil', en: 'Car' },
+      { emoji: '🚕', name: 'Taksi', en: 'Taxi' },
+      { emoji: '🚙', name: 'SUV', en: 'SUV' },
+      { emoji: '🚚', name: 'Truk', en: 'Truck' },
+      { emoji: '🚛', name: 'Truk Besar', en: 'Big Truck' },
+      { emoji: '🏍️', name: 'Motor', en: 'Motorcycle' },
+      { emoji: '🚲', name: 'Sepeda', en: 'Bicycle' },
+      { emoji: '🛴', name: 'Skuter', en: 'Scooter' },
+      { emoji: '🚂', name: 'Kereta Api', en: 'Train' },
+      { emoji: '🚄', name: 'Kereta Cepat', en: 'Bullet Train' },
+      { emoji: '🚇', name: 'MRT/LRT', en: 'Subway' },
+      { emoji: '✈️', name: 'Pesawat', en: 'Airplane' },
+      { emoji: '🚁', name: 'Helikopter', en: 'Helicopter' },
+      { emoji: '⛴️', name: 'Kapal', en: 'Ship' },
+      { emoji: '⛵', name: 'Perahu Layar', en: 'Sailboat' },
+      { emoji: '🚤', name: 'Speedboat', en: 'Speedboat' },
+      { emoji: '🛥️', name: 'Perahu Motor', en: 'Motorboat' },
+      { emoji: '🚀', name: 'Roket', en: 'Rocket' },
+      { emoji: '🛸', name: 'UFO', en: 'UFO' }
     ];
 
     // Real animal sounds - HTML5 Audio
@@ -661,6 +749,42 @@
       });
     }
     renderFamily();
+
+    // Render Foods
+    function renderFoods() {
+      const foodGrid = document.getElementById('foodGrid');
+      foodGrid.innerHTML = '';
+      foods.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'food-card';
+        const name = currentLang === 'id' ? f.name : f.en;
+        card.innerHTML = `<span class="food-emoji">${f.emoji}</span><div class="food-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration(f.emoji);
+        });
+        foodGrid.appendChild(card);
+      });
+    }
+    renderFoods();
+
+    // Render Transport
+    function renderTransport() {
+      const transportGrid = document.getElementById('transportGrid');
+      transportGrid.innerHTML = '';
+      transport.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'transport-card';
+        const name = currentLang === 'id' ? t.name : t.en;
+        card.innerHTML = `<span class="transport-emoji">${t.emoji}</span><div class="transport-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration(t.emoji);
+        });
+        transportGrid.appendChild(card);
+      });
+    }
+    renderTransport();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
