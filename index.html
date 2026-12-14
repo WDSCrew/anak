@@ -59,6 +59,32 @@
     .back-btn { background: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     .activity-title { font-size: 1.5rem; color: #2C3E50; font-weight: bold; flex: 1; text-align: center; }
     
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      background: #eee;
+      border-radius: 12px;
+      padding: 2px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    .lang-btn {
+      border: none;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: transparent;
+      color: #666;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #333;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
     /* Responsive grids - auto-fit columns based on screen width */
     .animal-grid,
     .color-grid,
@@ -146,6 +172,10 @@
       <h2 class="activity-title">🐄 Hewan Hewan</h2>
       <div style="width:50px"></div>
     </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
     <div class="animal-grid" id="animalGrid"></div>
   </div>
 
@@ -155,6 +185,10 @@
       <button class="back-btn" data-back="home">⬅</button>
       <h2 class="activity-title">🎨 Warna Warni</h2>
       <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="color-grid" id="colorGrid"></div>
   </div>
@@ -166,6 +200,10 @@
       <h2 class="activity-title">🔷 Bentuk-Bentuk</h2>
       <div style="width:50px"></div>
     </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
     <div class="shape-grid" id="shapeGrid"></div>
   </div>
 
@@ -175,6 +213,10 @@
       <button class="back-btn" data-back="home">⬅</button>
       <h2 class="activity-title">🍎 Buah-Buahan</h2>
       <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="fruit-grid" id="fruitGrid"></div>
   </div>
@@ -186,6 +228,10 @@
       <h2 class="activity-title">1️⃣ Angka-Angka</h2>
       <div style="width:50px"></div>
     </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
     <div class="number-grid" id="numberGrid"></div>
   </div>
 
@@ -194,67 +240,67 @@
   <script>
     // Data
     const animals = [
-      { emoji: '🐄', name: 'Sapi', sound: 'Moooo!' },
-      { emoji: '🐱', name: 'Kucing', sound: 'Meong!' },
-      { emoji: '🐶', name: 'Anjing', sound: 'Guk guk!' },
-      { emoji: '🐷', name: 'Babi', sound: 'Oink oink!' },
-      { emoji: '🐔', name: 'Ayam', sound: 'Petok petok!' },
-      { emoji: '🐑', name: 'Domba', sound: 'Mbeee!' },
-      { emoji: '🦆', name: 'Bebek', sound: 'Kwek kwek!' },
-      { emoji: '🐸', name: 'Katak', sound: 'Kroak kroak!' },
-      { emoji: '🐵', name: 'Monyet', sound: 'Uu uu aa!' }
+      { emoji: '🐄', name: 'Sapi', en: 'Cow', sound: 'Moooo!' },
+      { emoji: '🐱', name: 'Kucing', en: 'Cat', sound: 'Meong!' },
+      { emoji: '🐶', name: 'Anjing', en: 'Dog', sound: 'Guk guk!' },
+      { emoji: '🐷', name: 'Babi', en: 'Pig', sound: 'Oink oink!' },
+      { emoji: '🐔', name: 'Ayam', en: 'Chicken', sound: 'Petok petok!' },
+      { emoji: '🐑', name: 'Domba', en: 'Sheep', sound: 'Mbeee!' },
+      { emoji: '🦆', name: 'Bebek', en: 'Duck', sound: 'Kwek kwek!' },
+      { emoji: '🐸', name: 'Katak', en: 'Frog', sound: 'Kroak kroak!' },
+      { emoji: '🐵', name: 'Monyet', en: 'Monkey', sound: 'Uu uu aa!' }
     ];
 
     const colors = [
-      { name: 'Merah', hex: '#E53935', emoji: '🍎' },
-      { name: 'Biru', hex: '#1E88E5', emoji: '💙' },
-      { name: 'Kuning', hex: '#FDD835', emoji: '🌻' },
-      { name: 'Hijau', hex: '#43A047', emoji: '🍏' },
-      { name: 'Ungu', hex: '#8E24AA', emoji: '🍇' },
-      { name: 'Jingga', hex: '#FB8C00', emoji: '🍊' },
-      { name: 'Pink', hex: '#EC407A', emoji: '🌸' },
-      { name: 'Coklat', hex: '#6D4C41', emoji: '🍫' },
-      { name: 'Hitam', hex: '#212121', emoji: '⚫' }
+      { name: 'Merah', en: 'Red', hex: '#E53935', emoji: '🍎' },
+      { name: 'Biru', en: 'Blue', hex: '#1E88E5', emoji: '💙' },
+      { name: 'Kuning', en: 'Yellow', hex: '#FDD835', emoji: '🌻' },
+      { name: 'Hijau', en: 'Green', hex: '#43A047', emoji: '🍏' },
+      { name: 'Ungu', en: 'Purple', hex: '#8E24AA', emoji: '🍇' },
+      { name: 'Jingga', en: 'Orange', hex: '#FB8C00', emoji: '🍊' },
+      { name: 'Pink', en: 'Pink', hex: '#EC407A', emoji: '🌸' },
+      { name: 'Coklat', en: 'Brown', hex: '#6D4C41', emoji: '🍫' },
+      { name: 'Hitam', en: 'Black', hex: '#212121', emoji: '⚫' }
     ];
 
     const shapes = [
-      { emoji: '⭕', name: 'Lingkaran' },
-      { emoji: '🟦', name: 'Persegi' },
-      { emoji: '🔺', name: 'Segitiga' },
-      { emoji: '⭐', name: 'Bintang' },
-      { emoji: '❤️', name: 'Hati' },
-      { emoji: '🟢', name: 'Oval' },
-      { emoji: '🔶', name: 'Rombus' },
-      { emoji: '🌙', name: 'Bulan' },
-      { emoji: '➡️', name: 'Panah' }
+      { emoji: '⭕', name: 'Lingkaran', en: 'Circle' },
+      { emoji: '🟦', name: 'Persegi', en: 'Square' },
+      { emoji: '🔺', name: 'Segitiga', en: 'Triangle' },
+      { emoji: '⭐', name: 'Bintang', en: 'Star' },
+      { emoji: '❤️', name: 'Hati', en: 'Heart' },
+      { emoji: '🟢', name: 'Oval', en: 'Oval' },
+      { emoji: '🔶', name: 'Rombus', en: 'Rhombus' },
+      { emoji: '🌙', name: 'Bulan', en: 'Moon' },
+      { emoji: '➡️', name: 'Panah', en: 'Arrow' }
     ];
 
     const fruits = [
-      { emoji: '🍎', name: 'Apel', color: 'Merah' },
-      { emoji: '🍌', name: 'Pisang', color: 'Kuning' },
-      { emoji: '🍇', name: 'Anggur', color: 'Ungu' },
-      { emoji: '🍊', name: 'Jeruk', color: 'Jingga' },
-      { emoji: '🍓', name: 'Stroberi', color: 'Merah' },
-      { emoji: '🥭', name: 'Mangga', color: 'Kuning/Jingga' },
-      { emoji: '🍉', name: 'Semangka', color: 'Hijau & Merah' },
-      { emoji: '🍍', name: 'Nanas', color: 'Kuning/Coklat' },
-      { emoji: '🥝', name: 'Kiwi', color: 'Coklat & Hijau' },
-      { emoji: '🍒', name: 'Ceri', color: 'Merah' },
-      { emoji: '🫐', name: 'Blueberry', color: 'Biru' },
-      { emoji: '🍑', name: 'Persik', color: 'Pink/Jingga' }
+      { emoji: '🍎', name: 'Apel', en: 'Apple', color: 'Merah', colorEn: 'Red' },
+      { emoji: '🍌', name: 'Pisang', en: 'Banana', color: 'Kuning', colorEn: 'Yellow' },
+      { emoji: '🍇', name: 'Anggur', en: 'Grapes', color: 'Ungu', colorEn: 'Purple' },
+      { emoji: '🍊', name: 'Jeruk', en: 'Orange', color: 'Jingga', colorEn: 'Orange' },
+      { emoji: '🍓', name: 'Stroberi', en: 'Strawberry', color: 'Merah', colorEn: 'Red' },
+      { emoji: '🥭', name: 'Mangga', en: 'Mango', color: 'Kuning/Jingga', colorEn: 'Yellow/Orange' },
+      { emoji: '🍉', name: 'Semangka', en: 'Watermelon', color: 'Hijau & Merah', colorEn: 'Green & Red' },
+      { emoji: '🍍', name: 'Nanas', en: 'Pineapple', color: 'Kuning/Coklat', colorEn: 'Yellow/Brown' },
+      { emoji: '🥝', name: 'Kiwi', en: 'Kiwi', color: 'Coklat & Hijau', colorEn: 'Brown & Green' },
+      { emoji: '🍒', name: 'Ceri', en: 'Cherry', color: 'Merah', colorEn: 'Red' },
+      { emoji: '🫐', name: 'Blueberry', en: 'Blueberry', color: 'Biru', colorEn: 'Blue' },
+      { emoji: '🍑', name: 'Persik', en: 'Peach', color: 'Pink/Jingga', colorEn: 'Pink/Orange' }
     ];
 
     const numbers = [
-      { emoji: '1️⃣', name: 'Satu', count: '🍎' },
-      { emoji: '2️⃣', name: 'Dua', count: '🍎🍎' },
-      { emoji: '3️⃣', name: 'Tiga', count: '🍎🍎🍎' },
-      { emoji: '4️⃣', name: 'Empat', count: '🍎🍎🍎🍎' },
-      { emoji: '5️⃣', name: 'Lima', count: '🍎🍎🍎🍎🍎' },
-      { emoji: '6️⃣', name: 'Enam', count: '🍎🍎🍎🍎🍎🍎' },
-      { emoji: '7️⃣', name: 'Tujuh', count: '🍎🍎🍎🍎🍎🍎🍎' },
-      { emoji: '8️⃣', name: 'Delapan', count: '🍎🍎🍎🍎🍎🍎🍎🍎' },
-      { emoji: '9️⃣', name: 'Sembilan', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎' },
-      { emoji: '🔟', name: 'Sepuluh', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎' }
+      { emoji: '1️⃣', name: 'Satu', en: 'One', count: '🍎' },
+      { emoji: '2️⃣', name: 'Dua', en: 'Two', count: '🍎🍎' },
+      { emoji: '3️⃣', name: 'Tiga', en: 'Three', count: '🍎🍎🍎' },
+      { emoji: '4️⃣', name: 'Empat', en: 'Four', count: '🍎🍎🍎🍎' },
+      { emoji: '5️⃣', name: 'Lima', en: 'Five', count: '🍎🍎🍎🍎🍎' },
+      { emoji: '6️⃣', name: 'Enam', en: 'Six', count: '🍎🍎🍎🍎🍎🍎' },
+      { emoji: '7️⃣', name: 'Tujuh', en: 'Seven', count: '🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '8️⃣', name: 'Delapan', en: 'Eight', count: '🍎🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '9️⃣', name: 'Sembilan', en: 'Nine', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎' },
+      { emoji: '🔟', name: 'Sepuluh', en: 'Ten', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎' }
     ];
 
     function speak(text) {
@@ -275,6 +321,37 @@
       setTimeout(() => el.classList.remove('show'), 800);
     }
 
+    // Language state
+    let currentLang = 'id';
+
+    function speak(text, lang) {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang === 'id' ? 'id-ID' : 'en-US';
+        utter.rate = 0.9;
+        utter.pitch = 1.2;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      // Re-render all screens
+      renderColors();
+      renderShapes();
+      renderFruits();
+      renderNumbers();
+    }
+
+    // Language switcher listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
     // Navigation
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -294,74 +371,103 @@
     });
 
     // Render Animals
-    const animalGrid = document.getElementById('animalGrid');
-    animals.forEach(a => {
-      const card = document.createElement('div');
-      card.className = 'animal-card';
-      card.innerHTML = `<span class="animal-emoji">${a.emoji}</span><div class="animal-name">${a.name}</div><div class="animal-sound">${a.sound}</div>`;
-      card.addEventListener('click', () => {
-        speak(a.name);
-        setTimeout(() => speak(a.sound), 500);
-        showCelebration(a.emoji);
+    function renderAnimals() {
+      const animalGrid = document.getElementById('animalGrid');
+      animalGrid.innerHTML = '';
+      animals.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'animal-card';
+        const name = currentLang === 'id' ? a.name : a.en;
+        card.innerHTML = `<span class="animal-emoji">${a.emoji}</span><div class="animal-name">${name}</div><div class="animal-sound">${a.sound}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          setTimeout(() => speak(a.sound), 500);
+          showCelebration(a.emoji);
+        });
+        animalGrid.appendChild(card);
       });
-      animalGrid.appendChild(card);
-    });
+    }
+    renderAnimals();
 
     // Render Colors
-    const colorGrid = document.getElementById('colorGrid');
-    colors.forEach(c => {
-      const btn = document.createElement('button');
-      btn.className = 'color-card';
-      btn.style.background = c.hex;
-      btn.textContent = c.emoji;
-      btn.setAttribute('aria-label', c.name);
-      btn.addEventListener('click', () => {
-        speak(c.name);
-        showCelebration(c.emoji);
+    function renderColors() {
+      const colorGrid = document.getElementById('colorGrid');
+      colorGrid.innerHTML = '';
+      colors.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'color-card';
+        btn.style.background = c.hex;
+        btn.textContent = c.emoji;
+        const name = currentLang === 'id' ? c.name : c.en;
+        btn.setAttribute('aria-label', name);
+        btn.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration(c.emoji);
+        });
+        colorGrid.appendChild(btn);
       });
-      colorGrid.appendChild(btn);
-    });
+    }
+    renderColors();
 
     // Render Shapes
-    const shapeGrid = document.getElementById('shapeGrid');
-    shapes.forEach(s => {
-      const card = document.createElement('div');
-      card.className = 'shape-card';
-      card.innerHTML = `<span class="shape-emoji">${s.emoji}</span><div class="shape-name">${s.name}</div>`;
-      card.addEventListener('click', () => {
-        speak(s.name);
-        showCelebration(s.emoji);
+    function renderShapes() {
+      const shapeGrid = document.getElementById('shapeGrid');
+      shapeGrid.innerHTML = '';
+      shapes.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'shape-card';
+        const name = currentLang === 'id' ? s.name : s.en;
+        card.innerHTML = `<span class="shape-emoji">${s.emoji}</span><div class="shape-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration(s.emoji);
+        });
+        shapeGrid.appendChild(card);
       });
-      shapeGrid.appendChild(card);
-    });
+    }
+    renderShapes();
 
     // Render Fruits
-    const fruitGrid = document.getElementById('fruitGrid');
-    fruits.forEach(f => {
-      const card = document.createElement('div');
-      card.className = 'fruit-card';
-      card.innerHTML = `<span class="fruit-emoji">${f.emoji}</span><div class="fruit-name">${f.name}</div><div class="fruit-color">${f.color}</div>`;
-      card.addEventListener('click', () => {
-        speak(f.name);
-        setTimeout(() => speak(f.color), 500);
-        showCelebration(f.emoji);
+    function renderFruits() {
+      const fruitGrid = document.getElementById('fruitGrid');
+      fruitGrid.innerHTML = '';
+      fruits.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'fruit-card';
+        const name = currentLang === 'id' ? f.name : f.en;
+        const color = currentLang === 'id' ? f.color : f.colorEn;
+        card.innerHTML = `<span class="fruit-emoji">${f.emoji}</span><div class="fruit-name">${name}</div><div class="fruit-color">${color}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          setTimeout(() => speak(color, currentLang), 500);
+          showCelebration(f.emoji);
+        });
+        fruitGrid.appendChild(card);
       });
-      fruitGrid.appendChild(card);
-    });
+    }
+    renderFruits();
 
     // Render Numbers
-    const numberGrid = document.getElementById('numberGrid');
-    numbers.forEach(n => {
-      const card = document.createElement('div');
-      card.className = 'number-card';
-      card.innerHTML = `<span class="number-emoji">${n.emoji}</span><div class="number-name">${n.name}</div><div class="animal-sound">${n.count}</div>`;
-      card.addEventListener('click', () => {
-        speak(n.name);
-        setTimeout(() => speak(n.count.replace(/🍎/g, 'apel ').trim()), 500);
-        showCelebration(n.emoji);
+    function renderNumbers() {
+      const numberGrid = document.getElementById('numberGrid');
+      numberGrid.innerHTML = '';
+      numbers.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'number-card';
+        const name = currentLang === 'id' ? n.name : n.en;
+        card.innerHTML = `<span class="number-emoji">${n.emoji}</span><div class="number-name">${name}</div><div class="animal-sound">${n.count}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          const countText = currentLang === 'id' 
+            ? n.count.replace(/🍎/g, 'apel ').trim()
+            : n.count.replace(/🍎/g, 'apple ').trim();
+          setTimeout(() => speak(countText, currentLang), 500);
+          showCelebration(n.emoji);
+        });
+        numberGrid.appendChild(card);
       });
-      numberGrid.appendChild(card);
-    });
+    }
+    renderNumbers();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
