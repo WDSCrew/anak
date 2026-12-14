@@ -153,7 +153,6 @@
     .food-name,
     .transport-name,
     .hijaiyah-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
-    .hijaiyah-translit { font-size: 1rem; color: #9C27B0; font-weight: bold; margin-top: 0.25rem; }
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
 
     /* Number display - large styled numbers */
@@ -376,10 +375,6 @@
       <h2 class="activity-title">📿 Huruf Hijaiyah</h2>
       <div style="width:50px"></div>
     </div>
-    <div class="lang-switcher">
-      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
-      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
-    </div>
     <div class="hijaiyah-grid" id="hijaiyahGrid"></div>
   </div>
 
@@ -539,36 +534,36 @@
     ];
 
     const hijaiyah = [
-      { arabic: 'ا', name: 'Alif', en: 'Alif', transliteration: 'A' },
-      { arabic: 'ب', name: 'Ba', en: 'Ba', transliteration: 'B' },
-      { arabic: 'ت', name: 'Ta', en: 'Ta', transliteration: 'T' },
-      { arabic: 'ث', name: 'Tsa', en: 'Tsa', transliteration: 'Ts' },
-      { arabic: 'ج', name: 'Jim', en: 'Jim', transliteration: 'J' },
-      { arabic: 'ح', name: 'Ha', en: 'Ha', transliteration: 'H' },
-      { arabic: 'خ', name: 'Kha', en: 'Kha', transliteration: 'Kh' },
-      { arabic: 'د', name: 'Dal', en: 'Dal', transliteration: 'D' },
-      { arabic: 'ذ', name: 'Dzal', en: 'Dzal', transliteration: 'Dz' },
-      { arabic: 'ر', name: 'Ra', en: 'Ra', transliteration: 'R' },
-      { arabic: 'ز', name: 'Zay', en: 'Zay', transliteration: 'Z' },
-      { arabic: 'س', name: 'Sin', en: 'Sin', transliteration: 'S' },
-      { arabic: 'ش', name: 'Syin', en: 'Syin', transliteration: 'Sy' },
-      { arabic: 'ص', name: 'Shad', en: 'Shad', transliteration: 'Sh' },
-      { arabic: 'ض', name: 'Dhad', en: 'Dhad', transliteration: 'Dh' },
-      { arabic: 'ط', name: 'Tho', en: 'Tho', transliteration: 'Th' },
-      { arabic: 'ظ', name: 'Dzo', en: 'Dzo', transliteration: 'Dz' },
-      { arabic: 'ع', name: 'Ain', en: 'Ain', transliteration: '\'' },
-      { arabic: 'غ', name: 'Ghain', en: 'Ghain', transliteration: 'Gh' },
-      { arabic: 'ف', name: 'Fa', en: 'Fa', transliteration: 'F' },
-      { arabic: 'ق', name: 'Qaf', en: 'Qaf', transliteration: 'Q' },
-      { arabic: 'ك', name: 'Kaf', en: 'Kaf', transliteration: 'K' },
-      { arabic: 'ل', name: 'Lam', en: 'Lam', transliteration: 'L' },
-      { arabic: 'م', name: 'Mim', en: 'Mim', transliteration: 'M' },
-      { arabic: 'ن', name: 'Nun', en: 'Nun', transliteration: 'N' },
-      { arabic: 'و', name: 'Waw', en: 'Waw', transliteration: 'W' },
-      { arabic: 'ه', name: 'Ha', en: 'Ha', transliteration: 'H' },
-      { arabic: 'ء', name: 'Hamzah', en: 'Hamzah', transliteration: '\'' },
-      { arabic: 'ي', name: 'Ya', en: 'Ya', transliteration: 'Y' },
-      { arabic: 'لا', name: 'Lam Alif', en: 'Lam Alif', transliteration: 'Lā' }
+      { arabic: 'ا', name: 'Alif' },
+      { arabic: 'ب', name: 'Ba' },
+      { arabic: 'ت', name: 'Ta' },
+      { arabic: 'ث', name: 'Tsa' },
+      { arabic: 'ج', name: 'Jim' },
+      { arabic: 'ح', name: 'Ha' },
+      { arabic: 'خ', name: 'Kha' },
+      { arabic: 'د', name: 'Dal' },
+      { arabic: 'ذ', name: 'Dzal' },
+      { arabic: 'ر', name: 'Ra' },
+      { arabic: 'ز', name: 'Zay' },
+      { arabic: 'س', name: 'Sin' },
+      { arabic: 'ش', name: 'Syin' },
+      { arabic: 'ص', name: 'Shad' },
+      { arabic: 'ض', name: 'Dhad' },
+      { arabic: 'ط', name: 'Tho' },
+      { arabic: 'ظ', name: 'Dzo' },
+      { arabic: 'ع', name: 'Ain' },
+      { arabic: 'غ', name: 'Ghain' },
+      { arabic: 'ف', name: 'Fa' },
+      { arabic: 'ق', name: 'Qaf' },
+      { arabic: 'ك', name: 'Kaf' },
+      { arabic: 'ل', name: 'Lam' },
+      { arabic: 'م', name: 'Mim' },
+      { arabic: 'ن', name: 'Nun' },
+      { arabic: 'و', name: 'Waw' },
+      { arabic: 'ه', name: 'Ha' },
+      { arabic: 'لا', name: 'Lam Alif' },
+      { arabic: 'ء', name: 'Hamzah' },
+      { arabic: 'ي', name: 'Ya' }
     ];
 
     // Real animal sounds - HTML5 Audio
@@ -854,10 +849,9 @@
       hijaiyah.forEach(h => {
         const card = document.createElement('div');
         card.className = 'hijaiyah-card';
-        const name = currentLang === 'id' ? h.name : h.en;
-        card.innerHTML = `<span class="hijaiyah-arabic">${h.arabic}</span><div class="hijaiyah-name">${name}</div><div class="hijaiyah-translit">${h.transliteration}</div>`;
+        card.innerHTML = `<span class="hijaiyah-arabic">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
         card.addEventListener('click', () => {
-          speak(name, currentLang);
+          speak(h.name, 'id');
           showCelebration('✨');
         });
         hijaiyahGrid.appendChild(card);
