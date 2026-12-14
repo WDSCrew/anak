@@ -139,7 +139,50 @@
     .celebration { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; pointer-events: none; z-index: 100; opacity: 0; transition: opacity 0.3s; }
     .celebration.show { opacity: 1; animation: pop 0.5s ease-out; }
     @keyframes pop { 0% { transform: translate(-50%, -50%) scale(0); } 50% { transform: translate(-50%, -50%) scale(1.3); } 100% { transform: translate(-50%, -50%) scale(1); } }
-    
+
+    /* Floating Home Button (FAB) */
+    .fab-home {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #42A5F5, #1E88E5);
+      box-shadow: 0 4px 16px rgba(66, 165, 245, 0.4), 0 2px 6px rgba(0,0,0,0.15);
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+      touch-action: manipulation;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      animation: fabIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fab-home:active {
+      transform: scale(0.9);
+      box-shadow: 0 2px 8px rgba(66, 165, 245, 0.4), 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .fab-home:hover {
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.5), 0 3px 8px rgba(0,0,0,0.2);
+      transform: scale(1.05);
+    }
+    @keyframes fabIn {
+      0% { opacity: 0; transform: scale(0) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    /* Hide on home screen */
+    .screen#home.active ~ .fab-home,
+    #home.active + .fab-home {
+      display: none;
+    }
+    /* Use body class to track */
+    body:not(.home-visible) .fab-home { display: flex; }
+    body.home-visible .fab-home { display: none; }
+
     /* Floating bubbles background */
     .bubble {
       position: fixed; border-radius: 50%; background: rgba(255,255,255,0.3); pointer-events: none; z-index: 0;
@@ -151,7 +194,7 @@
     .hint { text-align: center; padding: 1rem; color: #666; font-size: 0.9rem; }
   </style>
 </head>
-<body>
+<body class="home-visible">
   <div id="bubbles"></div>
   
   <!-- Home Screen -->
@@ -256,6 +299,9 @@
   </div>
 
   <div class="celebration" id="celebration"></div>
+
+  <!-- Floating Home Button -->
+  <button class="fab-home" id="fabHome" aria-label="Kembali ke Beranda">🏠</button>
 
   <script>
     // Data
@@ -426,7 +472,15 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       window.scrollTo(0, 0);
+      // Toggle floating home button visibility
+      document.body.classList.toggle('home-visible', id === 'home');
     }
+
+    // FAB Home button
+    document.getElementById('fabHome').addEventListener('click', () => {
+      showScreen('home');
+      showCelebration('🏠');
+    });
 
     document.querySelectorAll('[data-screen]').forEach(btn => {
       btn.addEventListener('click', () => {
