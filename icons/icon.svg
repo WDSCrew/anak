@@ -1,11 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#87CEEB"/>
-      <stop offset="50%" style="stop-color:#E0F7FA"/>
-      <stop offset="100%" style="stop-color:#FFF9C4"/>
+      <stop offset="0%" style="stop-color:#FFB6C1"/>
+      <stop offset="50%" style="stop-color:#FFD1DC"/>
+      <stop offset="100%" style="stop-color:#FFF0F5"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#5D3A1A"/>
+    </linearGradient>
+    <linearGradient id="cheek" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF69B4"/>
+      <stop offset="100%" style="stop-color:#FFB6C1"/>
     </linearGradient>
   </defs>
+  <!-- Background rounded rect -->
   <rect width="512" height="512" rx="80" fill="url(#bg)"/>
-  <text x="256" y="340" font-family="Arial, sans-serif" font-size="280" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">🌈</text>
+  
+  <!-- Hair back -->
+  <path d="M100 180 Q100 120 160 120 Q256 120 352 120 Q412 120 412 180 Q412 280 256 320 Q100 280 100 180" fill="url(#hair)"/>
+  
+  <!-- Face -->
+  <ellipse cx="256" cy="280" rx="120" ry="130" fill="#FFE4E1"/>
+  
+  <!-- Hair front/bangs -->
+  <path d="M180 180 Q200 160 256 170 Q312 160 332 180 Q332 210 256 220 Q180 210 180 180" fill="url(#hair)"/>
+  
+  <!-- Hair side locks -->
+  <path d="M130 180 Q110 200 120 260 Q130 300 130 180" fill="url(#hair)"/>
+  <path d="M382 180 Q402 200 392 260 Q382 300 382 180" fill="url(#hair)"/>
+  
+  <!-- Ears -->
+  <ellipse cx="136" cy="280" rx="12" ry="18" fill="#FFE4E1"/>
+  <ellipse cx="376" cy="280" rx="12" ry="18" fill="#FFE4E1"/>
+  
+  <!-- Eyes -->
+  <!-- Left eye -->
+  <ellipse cx="200" cy="260" rx="22" ry="28" fill="white"/>
+  <ellipse cx="205" cy="262" rx="10" ry="14" fill="#3D2B1F"/>
+  <ellipse cx="208" cy="258" rx="5" ry="6" fill="white"/>
+  <ellipse cx="202" cy="265" rx="3" ry="3" fill="white"/>
+  
+  <!-- Right eye -->
+  <ellipse cx="312" cy="260" rx="22" ry="28" fill="white"/>
+  <ellipse cx="317" cy="262" rx="10" ry="14" fill="#3D2B1F"/>
+  <ellipse cx="320" cy="258" rx="5" ry="6" fill="white"/>
+  <ellipse cx="314" cy="265" rx="3" ry="3" fill="white"/>
+  
+  <!-- Eyebrows -->
+  <path d="M185 235 Q200 225 215 235" stroke="#5D3A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M297 235 Q312 225 327 235" stroke="#5D3A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Nose -->
+  <path d="M256 285 Q258 290 256 290" stroke="#CD853F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Mouth -->
+  <path d="M235 310 Q256 325 277 310" stroke="#5D3A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Cheeks -->
+  <ellipse cx="170" cy="290" rx="18" ry="12" fill="url(#cheek)" opacity="0.6"/>
+  <ellipse cx="342" cy="290" rx="18" ry="12" fill="url(#cheek)" opacity="0.6"/>
+  
+  <!-- Hair accessory (ribbon) -->
+  <path d="M300 150 Q320 130 340 150 Q320 170 300 150" fill="#FF69B4"/>
+  <path d="M310 155 Q320 145 330 155 Q320 165 310 155" fill="#FFB6C1"/>
+  <circle cx="320" cy="155" r="6" fill="#FF69B4"/>
+  
+  <!-- Sparkles -->
+  <g fill="#FFD700" opacity="0.9">
+    <polygon points="380,190 382,196 388,196 383,200 385,206 380,202 375,206 377,200 372,196 378,196"/>
+    <polygon points="150,200 151,204 155,204 152,207 153,211 150,209 147,211 148,207 145,204 149,204" transform="scale(0.7)"/>
+    <polygon points="420,250 421,253 424,253 422,255 423,257 420,256 417,257 418,255 416,253 419,253" transform="scale(0.5)"/>
+  </g>
 </svg>
