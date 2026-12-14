@@ -201,15 +201,15 @@
     ];
 
     const shapes = [
-      { emoji: '⭕', name: 'Lingkaran', desc: 'Tidak ber sudut' },
-      { emoji: '🟦', name: 'Persegi', desc: '4 sisi sama' },
-      { emoji: '🔺', name: 'Segitiga', desc: '3 sisi' },
-      { emoji: '⭐', name: 'Bintang', desc: '5 sudut' },
-      { emoji: '❤️', name: 'Hati', desc: 'Bentuk cinta' },
-      { emoji: '🟢', name: 'Oval', desc: 'Bulat memanjang' },
-      { emoji: '🔶', name: 'Rombus', desc: '4 sisi miring' },
-      { emoji: '🌙', name: 'Bulan', desc: 'Bentuk sabit' },
-      { emoji: '➡️', name: 'Panah', desc: 'Menunjuk arah' }
+      { emoji: '⭕', name: 'Lingkaran' },
+      { emoji: '🟦', name: 'Persegi' },
+      { emoji: '🔺', name: 'Segitiga' },
+      { emoji: '⭐', name: 'Bintang' },
+      { emoji: '❤️', name: 'Hati' },
+      { emoji: '🟢', name: 'Oval' },
+      { emoji: '🔶', name: 'Rombus' },
+      { emoji: '🌙', name: 'Bulan' },
+      { emoji: '➡️', name: 'Panah' }
     ];
 
     const fruits = [
@@ -297,10 +297,9 @@
     shapes.forEach(s => {
       const card = document.createElement('div');
       card.className = 'shape-card';
-      card.innerHTML = `<span class="shape-emoji">${s.emoji}</span><div class="shape-name">${s.name}</div><div class="animal-sound">${s.desc}</div>`;
+      card.innerHTML = `<span class="shape-emoji">${s.emoji}</span><div class="shape-name">${s.name}</div>`;
       card.addEventListener('click', () => {
         speak(s.name);
-        setTimeout(() => speak(s.desc), 500);
         showCelebration(s.emoji);
       });
       shapeGrid.appendChild(card);
