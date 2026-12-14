@@ -338,6 +338,7 @@
       { name: 'Pink', en: 'Pink', hex: '#EC407A', emoji: '🌸' },
       { name: 'Coklat', en: 'Brown', hex: '#6D4C41', emoji: '🍫' },
       { name: 'Hitam', en: 'Black', hex: '#212121', emoji: '⚫' },
+      { name: 'Putih', en: 'White', hex: '#FFFFFF', emoji: '⚪' },
       { name: 'Abu-abu', en: 'Gray', hex: '#757575', emoji: '☁️' },
       { name: 'Biru Muda', en: 'Light Blue', hex: '#64B5F6', emoji: '🧊' },
       { name: 'Hijau Muda', en: 'Light Green', hex: '#81C784', emoji: '🌱' },
@@ -377,16 +378,7 @@
       { emoji: '🫐', name: 'Blueberry', en: 'Blueberry', color: 'Biru', colorEn: 'Blue' },
       { emoji: '🍑', name: 'Persik', en: 'Peach', color: 'Pink/Jingga', colorEn: 'Pink/Orange' },
       { emoji: '🍈', name: 'Melon', en: 'Melon', color: 'Hijau Muda', colorEn: 'Light Green' },
-      { emoji: '🥭', name: 'Pepaya', en: 'Papaya', color: 'Jingga', colorEn: 'Orange' },
-      { emoji: '🥑', name: 'Alpukat', en: 'Avocado', color: 'Hijau Tua', colorEn: 'Dark Green' },
-      { emoji: '🍑', name: 'Rambutan', en: 'Rambutan', color: 'Merah', colorEn: 'Red' },
-      { emoji: '🥥', name: 'Durian', en: 'Durian', color: 'Kuning', colorEn: 'Yellow' },
-      { emoji: '🍇', name: 'Manggis', en: 'Mangosteen', color: 'Ungu', colorEn: 'Purple' },
-      { emoji: '🍐', name: 'Salak', en: 'Salak', color: 'Coklat', colorEn: 'Brown' },
-      { emoji: '⭐', name: 'Belimbing', en: 'Starfruit', color: 'Kuning', colorEn: 'Yellow' },
-      { emoji: '🍇', name: 'Duku', en: 'Duku', color: 'Kuning Muda', colorEn: 'Light Yellow' },
-      { emoji: '🍒', name: 'Kelengkeng', en: 'Longan', color: 'Coklat Muda', colorEn: 'Light Brown' },
-      { emoji: '🍍', name: 'Naga', en: 'Dragon Fruit', color: 'Pink & Hijau', colorEn: 'Pink & Green' }
+      { emoji: '🥑', name: 'Alpukat', en: 'Avocado', color: 'Hijau Tua', colorEn: 'Dark Green' }
     ];
 
     const numbers = [
@@ -420,15 +412,7 @@
       { emoji: '👴', name: 'Kakek', en: 'Grandpa' },
       { emoji: '👵', name: 'Nenek', en: 'Grandma' },
       { emoji: '👨‍🦳', name: 'Paman', en: 'Uncle' },
-      { emoji: '👩‍🦳', name: 'Bibi', en: 'Auntie' },
-      { emoji: '👦', name: 'Sepupu Laki', en: 'Male Cousin' },
-      { emoji: '👧', name: 'Sepupu Perempuan', en: 'Female Cousin' },
-      { emoji: '👶', name: 'Keponakan Laki', en: 'Nephew' },
-      { emoji: '👶', name: 'Keponakan Perempuan', en: 'Niece' },
-      { emoji: '👴', name: 'Buyut Kakek', en: 'Great Grandpa' },
-      { emoji: '👵', name: 'Buyut Nenek', en: 'Great Grandma' },
-      { emoji: '🐱', name: 'Kucing Peliharaan', en: 'Pet Cat' },
-      { emoji: '🐶', name: 'Anjing Peliharaan', en: 'Pet Dog' }
+      { emoji: '👩‍🦳', name: 'Bibi', en: 'Auntie' }
     ];
 
     // Real animal sounds - HTML5 Audio
@@ -460,10 +444,22 @@
       const audio = audioCache[type];
       audio.currentTime = 0;
       currentAudio = audio;
+      
+      // Max 3 seconds playback
+      const maxDuration = 3000; // 3 seconds
+      const timeoutId = setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      }, maxDuration);
+      
+      audio.addEventListener('ended', () => clearTimeout(timeoutId), { once: true });
+      audio.addEventListener('pause', () => clearTimeout(timeoutId), { once: true });
+      
       audio.play().catch(() => {
         // Autoplay policy: user interaction required
         const btn = document.querySelector(`[data-sound="${type}"]`);
         if (btn) btn.setAttribute('data-need-click', 'true');
+        clearTimeout(timeoutId);
       });
     }
 
