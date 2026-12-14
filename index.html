@@ -62,6 +62,7 @@
     .menu-btn.family { background: linear-gradient(135deg, #E91E63, #AD1457); }
     .menu-btn.foods { background: linear-gradient(135deg, #FF5722, #FF7043); }
     .menu-btn.transport { background: linear-gradient(135deg, #2196F3, #42A5F5); }
+    .menu-btn.hijaiyah { background: linear-gradient(135deg, #9C27B0, #BA68C8); }
     .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -106,7 +107,8 @@
     .number-grid,
     .family-grid,
     .food-grid,
-    .transport-grid {
+    .transport-grid,
+    .hijaiyah-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
@@ -121,7 +123,8 @@
     .number-card,
     .family-card,
     .food-card,
-    .transport-card {
+    .transport-card,
+    .hijaiyah-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -133,6 +136,7 @@
     .family-card:active { transform: scale(0.95); border-color: #E91E63; }
     .food-card:active { transform: scale(0.95); border-color: #FF5722; }
     .transport-card:active { transform: scale(0.95); border-color: #2196F3; }
+    .hijaiyah-card:active { transform: scale(0.95); border-color: #9C27B0; }
     .animal-emoji,
     .shape-emoji,
     .fruit-emoji,
@@ -140,13 +144,16 @@
     .family-emoji,
     .food-emoji,
     .transport-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .hijaiyah-arabic { font-size: 5rem; display: block; margin-bottom: 0.25rem; font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C; }
     .animal-name,
     .shape-name,
     .fruit-name,
     .number-name,
     .family-name,
     .food-name,
-    .transport-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .transport-name,
+    .hijaiyah-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .hijaiyah-translit { font-size: 1rem; color: #9C27B0; font-weight: bold; margin-top: 0.25rem; }
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
 
     /* Number display - large styled numbers */
@@ -245,6 +252,7 @@
       <button class="menu-btn family" data-screen="family">👨‍👩‍👧‍👦<span>Keluarga</span></button>
       <button class="menu-btn foods" data-screen="foods">🍔<span>Makanan</span></button>
       <button class="menu-btn transport" data-screen="transport">🚌<span>Transportasi</span></button>
+      <button class="menu-btn hijaiyah" data-screen="hijaiyah">📿<span>Hijaiyah</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -359,6 +367,20 @@
       <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="transport-grid" id="transportGrid"></div>
+  </div>
+
+  <!-- Hijaiyah Screen -->
+  <div class="screen" id="hijaiyah">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">📿 Huruf Hijaiyah</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="hijaiyah-grid" id="hijaiyahGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -516,6 +538,38 @@
       { emoji: '🛸', name: 'UFO', en: 'UFO' }
     ];
 
+    const hijaiyah = [
+      { arabic: 'ا', name: 'Alif', en: 'Alif', transliteration: 'A' },
+      { arabic: 'ب', name: 'Ba', en: 'Ba', transliteration: 'B' },
+      { arabic: 'ت', name: 'Ta', en: 'Ta', transliteration: 'T' },
+      { arabic: 'ث', name: 'Tsa', en: 'Tsa', transliteration: 'Ts' },
+      { arabic: 'ج', name: 'Jim', en: 'Jim', transliteration: 'J' },
+      { arabic: 'ح', name: 'Ha', en: 'Ha', transliteration: 'H' },
+      { arabic: 'خ', name: 'Kha', en: 'Kha', transliteration: 'Kh' },
+      { arabic: 'د', name: 'Dal', en: 'Dal', transliteration: 'D' },
+      { arabic: 'ذ', name: 'Dzal', en: 'Dzal', transliteration: 'Dz' },
+      { arabic: 'ر', name: 'Ra', en: 'Ra', transliteration: 'R' },
+      { arabic: 'ز', name: 'Zay', en: 'Zay', transliteration: 'Z' },
+      { arabic: 'س', name: 'Sin', en: 'Sin', transliteration: 'S' },
+      { arabic: 'ش', name: 'Syin', en: 'Syin', transliteration: 'Sy' },
+      { arabic: 'ص', name: 'Shad', en: 'Shad', transliteration: 'Sh' },
+      { arabic: 'ض', name: 'Dhad', en: 'Dhad', transliteration: 'Dh' },
+      { arabic: 'ط', name: 'Tho', en: 'Tho', transliteration: 'Th' },
+      { arabic: 'ظ', name: 'Dzo', en: 'Dzo', transliteration: 'Dz' },
+      { arabic: 'ع', name: 'Ain', en: 'Ain', transliteration: '\'' },
+      { arabic: 'غ', name: 'Ghain', en: 'Ghain', transliteration: 'Gh' },
+      { arabic: 'ف', name: 'Fa', en: 'Fa', transliteration: 'F' },
+      { arabic: 'ق', name: 'Qaf', en: 'Qaf', transliteration: 'Q' },
+      { arabic: 'ك', name: 'Kaf', en: 'Kaf', transliteration: 'K' },
+      { arabic: 'ل', name: 'Lam', en: 'Lam', transliteration: 'L' },
+      { arabic: 'م', name: 'Mim', en: 'Mim', transliteration: 'M' },
+      { arabic: 'ن', name: 'Nun', en: 'Nun', transliteration: 'N' },
+      { arabic: 'و', name: 'Waw', en: 'Waw', transliteration: 'W' },
+      { arabic: 'ه', name: 'Ha', en: 'Ha', transliteration: 'H' },
+      { arabic: 'ء', name: 'Hamzah', en: 'Hamzah', transliteration: '\'' },
+      { arabic: 'ي', name: 'Ya', en: 'Ya', transliteration: 'Y' }
+    ];
+
     // Real animal sounds - HTML5 Audio
     const animalSounds = {
       cow: 'sounds/cow.mp3',
@@ -610,6 +664,7 @@
       renderFamily();
       renderFoods();
       renderTransport();
+      renderHijaiyah();
     }
 
     // Language switcher listeners
@@ -790,6 +845,24 @@
       });
     }
     renderTransport();
+
+    // Render Hijaiyah
+    function renderHijaiyah() {
+      const hijaiyahGrid = document.getElementById('hijaiyahGrid');
+      hijaiyahGrid.innerHTML = '';
+      hijaiyah.forEach(h => {
+        const card = document.createElement('div');
+        card.className = 'hijaiyah-card';
+        const name = currentLang === 'id' ? h.name : h.en;
+        card.innerHTML = `<span class="hijaiyah-arabic">${h.arabic}</span><div class="hijaiyah-name">${name}</div><div class="hijaiyah-translit">${h.transliteration}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        hijaiyahGrid.appendChild(card);
+      });
+    }
+    renderHijaiyah();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
