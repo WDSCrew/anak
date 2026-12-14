@@ -64,40 +64,33 @@
       box-sizing: border-box;
     }
     
-    /* Animals */
-    .animal-card {
+    /* Unified Card Style (like Animals) */
+    .animal-card,
+    .shape-card,
+    .fruit-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
     }
     .animal-card:active { transform: scale(0.95); border-color: #FFD54F; }
-    .animal-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
-    .animal-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
-    .animal-sound { font-size: 1rem; color: #666; margin-top: 0.25rem; }
+    .shape-card:active { transform: scale(0.95); border-color: #66BB6A; }
+    .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
+    .animal-emoji,
+    .shape-emoji,
+    .fruit-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .animal-name,
+    .shape-name,
+    .fruit-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .animal-sound,
+    .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
-    /* Colors */
+    /* Colors (keep distinct) */
     .color-card {
       aspect-ratio: 1; border-radius: 20px; border: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15), inset 0 -4px 0 rgba(0,0,0,0.1);
       transition: all 0.1s; font-size: 1.5rem; font-weight: bold; color: #fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
     }
     .color-card:active { transform: scale(0.95); }
-    
-    /* Shapes */
-    .shape-card { background: white; border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .shape-svg { width: 80px; height: 80px; margin: 0 auto; }
-    .shape-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; margin-top: 0.5rem; }
-    
-    /* Fruits */
-    .fruit-card {
-      background: white; border-radius: 20px; padding: 1.5rem; text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
-      transition: all 0.15s;
-    }
-    .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
-    .fruit-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
-    .fruit-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
-    .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
     /* Celebration */
     .celebration { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; pointer-events: none; z-index: 100; opacity: 0; transition: opacity 0.3s; }
@@ -202,15 +195,15 @@
     ];
 
     const shapes = [
-      { name: 'Lingkaran', svg: '<circle cx="40" cy="40" r="35" fill="#FF6B6B"/>' },
-      { name: 'Persegi', svg: '<rect x="5" y="5" width="70" height="70" rx="8" fill="#4ECDC4"/>' },
-      { name: 'Segitiga', svg: '<polygon points="40,5 75,70 5,70" fill="#FFD93D"/>' },
-      { name: 'Bintang', svg: '<polygon points="40,5 47,30 75,30 52,48 60,75 40,60 20,75 28,48 5,30 33,30" fill="#6C5CE7"/>' },
-      { name: 'Hati', svg: '<path d="M40 70 C20 50 5 35 5 20 C5 10 15 5 25 5 C32 5 38 10 40 15 C42 10 48 5 55 5 C65 5 75 10 75 20 C75 35 60 50 40 70" fill="#FF6B6B"/>' },
-      { name: 'Oval', svg: '<ellipse cx="40" cy="40" rx="35" ry="25" fill="#00B894"/>' },
-      { name: 'Rombus', svg: '<polygon points="40,5 75,40 40,75 5,40" fill="#E17055"/>' },
-      { name: 'Bulan', svg: '<path d="M15 40 A25 25 0 0 1 65 40 A15 15 0 0 0 15 40" fill="#FFEAA7"/>' },
-      { name: 'Panah', svg: '<polygon points="40,5 55,5 55,35 75,35 40,65 5,35 25,35 25,5" fill="#74B9FF"/>' }
+      { emoji: '⭕', name: 'Lingkaran', desc: 'Tidak ber sudut' },
+      { emoji: '🟦', name: 'Persegi', desc: '4 sisi sama' },
+      { emoji: '🔺', name: 'Segitiga', desc: '3 sisi' },
+      { emoji: '⭐', name: 'Bintang', desc: '5 sudut' },
+      { emoji: '❤️', name: 'Hati', desc: 'Bentuk cinta' },
+      { emoji: '🟢', name: 'Oval', desc: 'Bulat memanjang' },
+      { emoji: '🔶', name: 'Rombus', desc: '4 sisi miring' },
+      { emoji: '🌙', name: 'Bulan', desc: 'Bentuk sabit' },
+      { emoji: '➡️', name: 'Panah', desc: 'Menunjuk arah' }
     ];
 
     const fruits = [
@@ -298,10 +291,11 @@
     shapes.forEach(s => {
       const card = document.createElement('div');
       card.className = 'shape-card';
-      card.innerHTML = `<svg class="shape-svg" viewBox="0 0 80 80">${s.svg}</svg><div class="shape-name">${s.name}</div>`;
+      card.innerHTML = `<span class="shape-emoji">${s.emoji}</span><div class="shape-name">${s.name}</div><div class="animal-sound">${s.desc}</div>`;
       card.addEventListener('click', () => {
         speak(s.name);
-        showCelebration('✨');
+        setTimeout(() => speak(s.desc), 500);
+        showCelebration(s.emoji);
       });
       shapeGrid.appendChild(card);
     });
