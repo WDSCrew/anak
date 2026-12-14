@@ -416,25 +416,25 @@
       { emoji: '🦆', name: 'Bebek', en: 'Duck', soundType: 'duck' },
       { emoji: '🐸', name: 'Katak', en: 'Frog', soundType: 'frog' },
       { emoji: '🐒', name: 'Monyet', en: 'Monkey', soundType: 'monkey' },
-      { emoji: '🐇', name: 'Kelinci', en: 'Rabbit', soundType: 'rabbit' },
-      { emoji: '🐐', name: 'Kambing', en: 'Goat', soundType: 'goat' },
-      { emoji: '🐎', name: 'Kuda', en: 'Horse', soundType: 'horse' },
-      { emoji: '🐅', name: 'Harimau', en: 'Tiger', soundType: 'tiger' },
-      { emoji: '🦌', name: 'Rusa', en: 'Deer', soundType: 'deer' },
-      { emoji: '🦒', name: 'Jerapah', en: 'Giraffe', soundType: 'giraffe' },
-      { emoji: '🐘', name: 'Gajah', en: 'Elephant', soundType: 'elephant' },
-      { emoji: '🦏', name: 'Badak', en: 'Rhino', soundType: 'rhino' },
-      { emoji: '🦛', name: 'Kuda Nil', en: 'Hippo', soundType: 'hippo' },
-      { emoji: '🦘', name: 'Kanguru', en: 'Kangaroo', soundType: 'kangaroo' },
-      { emoji: '🐊', name: 'Buaya', en: 'Crocodile', soundType: 'crocodile' },
-      { emoji: '🐢', name: 'Kura-kura', en: 'Turtle', soundType: 'turtle' },
-      { emoji: '🐍', name: 'Ular', en: 'Snake', soundType: 'snake' },
-      { emoji: '🦓', name: 'Zebra', en: 'Zebra', soundType: 'zebra' },
-      { emoji: '🦍', name: 'Gorila', en: 'Gorilla', soundType: 'gorilla' },
-      { emoji: '🦎', name: 'Kadal', en: 'Lizard', soundType: 'lizard' },
-      { emoji: '🦔', name: 'Landak', en: 'Hedgehog', soundType: 'hedgehog' },
-      { emoji: '🐪', name: 'Unta', en: 'Camel', soundType: 'camel' },
-      { emoji: '🐿️', name: 'Tupai', en: 'Squirrel', soundType: 'squirrel' }
+      { emoji: '🐇', name: 'Kelinci', en: 'Rabbit', soundType: '' },
+      { emoji: '🐐', name: 'Kambing', en: 'Goat', soundType: '' },
+      { emoji: '🐎', name: 'Kuda', en: 'Horse', soundType: '' },
+      { emoji: '🐅', name: 'Harimau', en: 'Tiger', soundType: '' },
+      { emoji: '🦌', name: 'Rusa', en: 'Deer', soundType: '' },
+      { emoji: '🦒', name: 'Jerapah', en: 'Giraffe', soundType: '' },
+      { emoji: '🐘', name: 'Gajah', en: 'Elephant', soundType: '' },
+      { emoji: '🦏', name: 'Badak', en: 'Rhino', soundType: '' },
+      { emoji: '🦛', name: 'Kuda Nil', en: 'Hippo', soundType: '' },
+      { emoji: '🦘', name: 'Kanguru', en: 'Kangaroo', soundType: '' },
+      { emoji: '🐊', name: 'Buaya', en: 'Crocodile', soundType: '' },
+      { emoji: '🐢', name: 'Kura-kura', en: 'Turtle', soundType: '' },
+      { emoji: '🐍', name: 'Ular', en: 'Snake', soundType: '' },
+      { emoji: '🦓', name: 'Zebra', en: 'Zebra', soundType: '' },
+      { emoji: '🦍', name: 'Gorila', en: 'Gorilla', soundType: '' },
+      { emoji: '🦎', name: 'Kadal', en: 'Lizard', soundType: '' },
+      { emoji: '🦔', name: 'Landak', en: 'Hedgehog', soundType: '' },
+      { emoji: '🐪', name: 'Unta', en: 'Camel', soundType: '' },
+      { emoji: '🐿️', name: 'Tupai', en: 'Squirrel', soundType: '' }
     ];
 
     const colors = [
@@ -624,7 +624,7 @@
       { emoji: '👨‍🔧', name: 'Mekanik', en: 'Mechanic' }
     ];
 
-    // Real animal sounds - HTML5 Audio
+    // Real animal sounds - HTML5 Audio (only existing files)
     const animalSounds = {
       cow: 'sounds/cow.mp3',
       cat: 'sounds/cat.mp3',
@@ -634,31 +634,14 @@
       sheep: 'sounds/sheep.mp3',
       duck: 'sounds/duck.mp3',
       frog: 'sounds/frog.mp3',
-      monkey: 'sounds/monkey.mp3',
-      rabbit: 'sounds/rabbit.mp3',
-      goat: 'sounds/goat.mp3',
-      horse: 'sounds/horse.mp3',
-      tiger: 'sounds/tiger.mp3',
-      deer: 'sounds/deer.mp3',
-      giraffe: 'sounds/giraffe.mp3',
-      elephant: 'sounds/elephant.mp3',
-      rhino: 'sounds/rhino.mp3',
-      hippo: 'sounds/hippo.mp3',
-      kangaroo: 'sounds/kangaroo.mp3',
-      crocodile: 'sounds/crocodile.mp3',
-      turtle: 'sounds/turtle.mp3',
-      snake: 'sounds/snake.mp3',
-      zebra: 'sounds/zebra.mp3',
-      gorilla: 'sounds/gorilla.mp3',
-      lizard: 'sounds/lizard.mp3',
-      hedgehog: 'sounds/hedgehog.mp3',
-      camel: 'sounds/camel.mp3',
-      squirrel: 'sounds/squirrel.mp3'
+      monkey: 'sounds/monkey.mp3'
     };
 
     const audioCache = {};
     let currentAudio = null;
     function playAnimalSound(type) {
+      // No sound file available
+      if (!type || !animalSounds[type]) return;
       // Stop currently playing sound
       if (currentAudio && currentAudio !== audioCache[type]) {
         currentAudio.pause();
