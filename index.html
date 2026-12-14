@@ -31,7 +31,7 @@
     .home-header { text-align: center; padding: 1rem 0; }
     .home-header h1 { font-size: 2.5rem; color: #2C3E50; text-shadow: 2px 2px 0 #fff; }
     
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 500px; margin: 0 auto; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 600px; margin: 0 auto; }
     .menu-btn {
       aspect-ratio: 1;
       border: none;
@@ -49,6 +49,7 @@
     .menu-btn.shapes { background: linear-gradient(135deg, #66BB6A, #42A5F5); }
     .menu-btn.fruits { background: linear-gradient(135deg, #FF9800, #FF5722); }
     .menu-btn.numbers { background: linear-gradient(135deg, #3F51B5, #5C6BC0); }
+    .menu-btn.family { background: linear-gradient(135deg, #E91E63, #AD1457); }
     .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -102,7 +103,8 @@
     .animal-card,
     .shape-card,
     .fruit-card,
-    .number-card {
+    .number-card,
+    .family-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -111,14 +113,17 @@
     .shape-card:active { transform: scale(0.95); border-color: #66BB6A; }
     .fruit-card:active { transform: scale(0.95); border-color: #FF9800; }
     .number-card:active { transform: scale(0.95); border-color: #3F51B5; }
+    .family-card:active { transform: scale(0.95); border-color: #E91E63; }
     .animal-emoji,
     .shape-emoji,
     .fruit-emoji,
-    .number-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .number-emoji,
+    .family-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .animal-name,
     .shape-name,
     .fruit-name,
-    .number-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .number-name,
+    .family-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
     .animal-sound,
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
@@ -161,6 +166,7 @@
       <button class="menu-btn shapes" data-screen="shapes">🔷<span>Bentuk</span></button>
       <button class="menu-btn fruits" data-screen="fruits">🍎<span>Buah</span></button>
       <button class="menu-btn numbers" data-screen="numbers">1️⃣<span>Angka</span></button>
+      <button class="menu-btn family" data-screen="family">👨‍👩‍👧‍👦<span>Keluarga</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -235,6 +241,20 @@
     <div class="number-grid" id="numberGrid"></div>
   </div>
 
+  <!-- Family Screen -->
+  <div class="screen" id="family">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">👨‍👩‍👧‍👦 Keluarga</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="family-grid" id="familyGrid"></div>
+  </div>
+
   <div class="celebration" id="celebration"></div>
 
   <script>
@@ -303,6 +323,17 @@
       { emoji: '🔟', name: 'Sepuluh', en: 'Ten', count: '🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎' }
     ];
 
+    const family = [
+      { emoji: '👨', name: 'Papa', en: 'Father' },
+      { emoji: '👩', name: 'Mama', en: 'Mother' },
+      { emoji: '👦', name: 'Kakak', en: 'Brother' },
+      { emoji: '👧', name: 'Adik', en: 'Sister' },
+      { emoji: '👴', name: 'Kakek', en: 'Grandpa' },
+      { emoji: '👵', name: 'Nenek', en: 'Grandma' },
+      { emoji: '👨‍🦳', name: 'Paman', en: 'Uncle' },
+      { emoji: '👩‍🦳', name: 'Bibik', en: 'Auntie' }
+    ];
+
     function speak(text) {
       if ('speechSynthesis' in window) {
         const utter = new SpeechSynthesisUtterance(text);
@@ -346,6 +377,7 @@
       renderShapes();
       renderFruits();
       renderNumbers();
+      renderFamily();
     }
 
     // Language switcher listeners
@@ -463,6 +495,24 @@
       });
     }
     renderNumbers();
+
+    // Render Family
+    function renderFamily() {
+      const familyGrid = document.getElementById('familyGrid');
+      familyGrid.innerHTML = '';
+      family.forEach(f => {
+        const card = document.createElement('div');
+        card.className = 'family-card';
+        const name = currentLang === 'id' ? f.name : f.en;
+        card.innerHTML = `<span class="family-emoji">${f.emoji}</span><div class="family-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration(f.emoji);
+        });
+        familyGrid.appendChild(card);
+      });
+    }
+    renderFamily();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
