@@ -125,7 +125,6 @@
     .fruit-name,
     .number-name,
     .family-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
-    .animal-sound,
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
     
     /* Colors (keep distinct) */
@@ -261,15 +260,15 @@
   <script>
     // Data
     const animals = [
-      { emoji: '🐄', name: 'Sapi', en: 'Cow', sound: 'Moooo!' },
-      { emoji: '🐱', name: 'Kucing', en: 'Cat', sound: 'Meong!' },
-      { emoji: '🐶', name: 'Anjing', en: 'Dog', sound: 'Guk guk!' },
-      { emoji: '🐷', name: 'Babi', en: 'Pig', sound: 'Oink oink!' },
-      { emoji: '🐔', name: 'Ayam', en: 'Chicken', sound: 'Petok petok!' },
-      { emoji: '🐑', name: 'Domba', en: 'Sheep', sound: 'Mbeee!' },
-      { emoji: '🦆', name: 'Bebek', en: 'Duck', sound: 'Kwek kwek!' },
-      { emoji: '🐸', name: 'Katak', en: 'Frog', sound: 'Kroak kroak!' },
-      { emoji: '🐵', name: 'Monyet', en: 'Monkey', sound: 'Uu uu aa!' }
+      { emoji: '🐄', name: 'Sapi', en: 'Cow', soundType: 'cow' },
+      { emoji: '🐱', name: 'Kucing', en: 'Cat', soundType: 'cat' },
+      { emoji: '🐶', name: 'Anjing', en: 'Dog', soundType: 'dog' },
+      { emoji: '🐷', name: 'Babi', en: 'Pig', soundType: 'pig' },
+      { emoji: '🐔', name: 'Ayam', en: 'Chicken', soundType: 'chicken' },
+      { emoji: '🐑', name: 'Domba', en: 'Sheep', soundType: 'sheep' },
+      { emoji: '🦆', name: 'Bebek', en: 'Duck', soundType: 'duck' },
+      { emoji: '🐸', name: 'Katak', en: 'Frog', soundType: 'frog' },
+      { emoji: '🐵', name: 'Monyet', en: 'Monkey', soundType: 'monkey' }
     ];
 
     const colors = [
@@ -334,6 +333,209 @@
       { emoji: '👨‍🦳', name: 'Paman', en: 'Uncle' },
       { emoji: '👩‍🦳', name: 'Bibi', en: 'Auntie' }
     ];
+
+    // Web Audio API - Animal Sound Generator
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+
+    function playAnimalSound(type) {
+      const ctx = getAudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+      const now = ctx.currentTime;
+
+      switch (type) {
+        case 'cow': // Low moo with vibrato
+          {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, now);
+            osc.frequency.exponentialRampToValueAtTime(80, now + 1.2);
+            lfo.type = 'sine';
+            lfo.frequency.value = 5;
+            lfoGain.gain.value = 15;
+            lfo.connect(lfoGain).connect(osc.frequency);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.3, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
+            osc.connect(gain).connect(ctx.destination);
+            lfo.start(now);
+            osc.start(now);
+            osc.stop(now + 1.5);
+          }
+          break;
+        case 'cat': // Meow - two formants
+          {
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc1.type = 'sine';
+            osc2.type = 'sine';
+            osc1.frequency.setValueAtTime(500, now);
+            osc1.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+            osc1.frequency.exponentialRampToValueAtTime(400, now + 0.5);
+            osc2.frequency.setValueAtTime(1200, now);
+            osc2.frequency.exponentialRampToValueAtTime(1800, now + 0.15);
+            osc2.frequency.exponentialRampToValueAtTime(900, now + 0.5);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.25, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.6);
+            osc2.stop(now + 0.6);
+          }
+          break;
+        case 'dog': // Bark - noise burst + pitch drop
+          {
+            const bufferSize = ctx.sampleRate * 0.3;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(800, now);
+            filter.frequency.exponentialRampToValueAtTime(300, now + 0.25);
+            filter.Q.value = 5;
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            noise.connect(filter).connect(gain).connect(ctx.destination);
+            noise.start(now);
+          }
+          // Second bark
+          setTimeout(() => playAnimalSound('dog'), 300);
+          break;
+        case 'pig': // Oink - descending grunts
+          {
+            for (let i = 0; i < 3; i++) {
+              const t = now + i * 0.15;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(200 - i * 30, t);
+              osc.frequency.exponentialRampToValueAtTime(80, t + 0.12);
+              gain.gain.setValueAtTime(0, t);
+              gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.15);
+            }
+          }
+          break;
+        case 'chicken': // Cluck - rapid pitch modulation
+          {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = 600;
+            lfo.type = 'square';
+            lfo.frequency.value = 30;
+            lfoGain.gain.value = 200;
+            lfo.connect(lfoGain).connect(osc.frequency);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.01);
+            gain.gain.setValueAtTime(0.1, now + 0.1);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.connect(gain).connect(ctx.destination);
+            lfo.start(now);
+            osc.start(now);
+            osc.stop(now + 0.4);
+          }
+          break;
+        case 'sheep': // Baa - wavering tone
+          {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 220;
+            lfo.type = 'sine';
+            lfo.frequency.value = 6;
+            lfoGain.gain.value = 40;
+            lfo.connect(lfoGain).connect(osc.frequency);
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.3, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 1.2);
+            osc.connect(gain).connect(ctx.destination);
+            lfo.start(now);
+            osc.start(now);
+            osc.stop(now + 1.2);
+          }
+          break;
+        case 'duck': // Quack - nasal filter sweep
+          {
+            const bufferSize = ctx.sampleRate * 0.25;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.05));
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1200, now);
+            filter.frequency.exponentialRampToValueAtTime(400, now + 0.2);
+            filter.Q.value = 8;
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            noise.connect(filter).connect(gain).connect(ctx.destination);
+            noise.start(now);
+          }
+          break;
+        case 'frog': // Croak - low pulse
+          {
+            for (let i = 0; i < 2; i++) {
+              const t = now + i * 0.3;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(180, t);
+              osc.frequency.exponentialRampToValueAtTime(80, t + 0.15);
+              gain.gain.setValueAtTime(0, t);
+              gain.gain.linearRampToValueAtTime(0.25, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.01, t + 0.2);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.2);
+            }
+          }
+          break;
+        case 'monkey': // Ooh-ooh-aah - oscillating calls
+          {
+            for (let i = 0; i < 4; i++) {
+              const t = now + i * 0.18;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(400 + (i % 2) * 200, t);
+              osc.frequency.exponentialRampToValueAtTime(300 + (i % 2) * 150, t + 0.12);
+              gain.gain.setValueAtTime(0, t);
+              gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.01, t + 0.15);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.15);
+            }
+          }
+          break;
+      }
+    }
 
     function speak(text) {
       if ('speechSynthesis' in window) {
@@ -412,10 +614,10 @@
         const card = document.createElement('div');
         card.className = 'animal-card';
         const name = currentLang === 'id' ? a.name : a.en;
-        card.innerHTML = `<span class="animal-emoji">${a.emoji}</span><div class="animal-name">${name}</div><div class="animal-sound">${a.sound}</div>`;
+        card.innerHTML = `<span class="animal-emoji">${a.emoji}</span><div class="animal-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          setTimeout(() => speak(a.sound), 500);
+          setTimeout(() => playAnimalSound(a.soundType), 300);
           showCelebration(a.emoji);
         });
         animalGrid.appendChild(card);
