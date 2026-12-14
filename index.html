@@ -435,11 +435,9 @@
         const card = document.createElement('div');
         card.className = 'fruit-card';
         const name = currentLang === 'id' ? f.name : f.en;
-        const color = currentLang === 'id' ? f.color : f.colorEn;
-        card.innerHTML = `<span class="fruit-emoji">${f.emoji}</span><div class="fruit-name">${name}</div><div class="fruit-color">${color}</div>`;
+        card.innerHTML = `<span class="fruit-emoji">${f.emoji}</span><div class="fruit-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          setTimeout(() => speak(color, currentLang), 500);
           showCelebration(f.emoji);
         });
         fruitGrid.appendChild(card);
@@ -455,13 +453,9 @@
         const card = document.createElement('div');
         card.className = 'number-card';
         const name = currentLang === 'id' ? n.name : n.en;
-        card.innerHTML = `<span class="number-emoji">${n.emoji}</span><div class="number-name">${name}</div><div class="animal-sound">${n.count}</div>`;
+        card.innerHTML = `<span class="number-emoji">${n.emoji}</span><div class="number-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          const countText = currentLang === 'id' 
-            ? n.count.replace(/🍎/g, 'apel ').trim()
-            : n.count.replace(/🍎/g, 'apple ').trim();
-          setTimeout(() => speak(countText, currentLang), 500);
           showCelebration(n.emoji);
         });
         numberGrid.appendChild(card);
