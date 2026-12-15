@@ -74,6 +74,9 @@
     .menu-btn.profesi { background: linear-gradient(135deg, #795548, #8D6E63); }
     .menu-btn.sea-animals { background: linear-gradient(135deg, #00BCD4, #0097A7); }
     .menu-btn.insects { background: linear-gradient(135deg, #8BC34A, #689F38); }
+    .menu-btn.birds { background: linear-gradient(135deg, #FF9800, #F57C00); }
+    .menu-btn.vegetables { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+    .menu-btn.expressions { background: linear-gradient(135deg, #E91E63, #AD1457); }
     .menu-btn span { display: block; font-size: 0.85rem; margin-top: 0.3rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -122,7 +125,10 @@
     .hijaiyah-grid,
     .profesi-grid,
     .sea-animals-grid,
-    .insects-grid {
+    .insects-grid,
+    .birds-grid,
+    .vegetables-grid,
+    .expressions-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
@@ -141,7 +147,10 @@
     .hijaiyah-card,
     .profesi-card,
     .sea-animal-card,
-    .insect-card {
+    .insect-card,
+    .bird-card,
+    .vegetable-card,
+    .expression-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -157,6 +166,9 @@
     .profesi-card:active { transform: scale(0.95); border-color: #795548; }
     .sea-animal-card:active { transform: scale(0.95); border-color: #00BCD4; }
     .insect-card:active { transform: scale(0.95); border-color: #8BC34A; }
+    .bird-card:active { transform: scale(0.95); border-color: #FF9800; }
+    .vegetable-card:active { transform: scale(0.95); border-color: #4CAF50; }
+    .expression-card:active { transform: scale(0.95); border-color: #E91E63; }
     .animal-emoji,
     .shape-emoji,
     .fruit-emoji,
@@ -167,7 +179,10 @@
     .profesi-emoji,
     .hijaiyah-emoji,
     .sea-animal-emoji,
-    .insect-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .insect-emoji,
+    .bird-emoji,
+    .vegetable-emoji,
+    .expression-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .hijaiyah-arabic { font-size: 5rem; display: block; margin-bottom: 0.25rem; font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C; }
     .animal-name,
     .shape-name,
@@ -179,7 +194,10 @@
     .hijaiyah-name,
     .profesi-name,
     .sea-animal-name,
-    .insect-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .insect-name,
+    .bird-name,
+    .vegetable-name,
+    .expression-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
 
     /* Number display - large styled numbers */
@@ -282,6 +300,9 @@
       <button class="menu-btn profesi" data-screen="profesi">👷<span>Profesi</span></button>
       <button class="menu-btn sea-animals" data-screen="sea-animals">🐠<span>Hewan Laut</span></button>
       <button class="menu-btn insects" data-screen="insects">🦋<span>Serangga</span></button>
+      <button class="menu-btn birds" data-screen="birds">🐦<span>Burung</span></button>
+      <button class="menu-btn vegetables" data-screen="vegetables">🥕<span>Sayuran</span></button>
+      <button class="menu-btn expressions" data-screen="expressions">😊<span>Ekspresi</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -448,6 +469,48 @@
       <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="insects-grid" id="insectsGrid"></div>
+  </div>
+
+  <!-- Birds Screen -->
+  <div class="screen" id="birds">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🐦 Burung-Burung</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="birds-grid" id="birdsGrid"></div>
+  </div>
+
+  <!-- Vegetables Screen -->
+  <div class="screen" id="vegetables">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🥕 Sayur-Sayuran</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="vegetables-grid" id="vegetablesGrid"></div>
+  </div>
+
+  <!-- Expressions Screen -->
+  <div class="screen" id="expressions">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">😊 Ekspresi & Perasaan</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="expressions-grid" id="expressionsGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -718,6 +781,67 @@
       { emoji: '🕸️', name: 'Jaring Laba-laba', en: 'Spider Web' }
     ];
 
+    const birds = [
+      { emoji: '🐦', name: 'Burung', en: 'Bird' },
+      { emoji: '🦅', name: 'Elang', en: 'Eagle' },
+      { emoji: '🦉', name: 'Burung Hantu', en: 'Owl' },
+      { emoji: '🦜', name: 'Beo', en: 'Parrot' },
+      { emoji: '🐧', name: 'Penguin', en: 'Penguin' },
+      { emoji: '🦢', name: 'Angsa', en: 'Swan' },
+      { emoji: '🦩', name: 'Flamingo', en: 'Flamingo' },
+      { emoji: '🐤', name: 'Anak Ayam', en: 'Chick' },
+      { emoji: '🐔', name: 'Ayam', en: 'Hen' },
+      { emoji: '🐓', name: 'Ayam Jantan', en: 'Rooster' },
+      { emoji: '🦃', name: 'Kalkun', en: 'Turkey' },
+      { emoji: '🐦‍⬛', name: 'Burung Hantu', en: 'Black Bird' },
+      { emoji: '🦆', name: 'Bebek', en: 'Duck' },
+      { emoji: '🕊️', name: 'Merpati', en: 'Dove' },
+      { emoji: '🦚', name: 'Merak', en: 'Peacock' },
+      { emoji: '🐥', name: 'Anak Bebek', en: 'Duckling' },
+      { emoji: '🐦‍🔥', name: 'Phoenix', en: 'Phoenix' }
+    ];
+
+    const vegetables = [
+      { emoji: '🥕', name: 'Wortel', en: 'Carrot' },
+      { emoji: '🥦', name: 'Broccoli', en: 'Broccoli' },
+      { emoji: '🌽', name: 'Jagung', en: 'Corn' },
+      { emoji: '🥔', name: 'Kentang', en: 'Potato' },
+      { emoji: '🍅', name: 'Tomat', en: 'Tomato' },
+      { emoji: '🥒', name: 'Timun', en: 'Cucumber' },
+      { emoji: '🧅', name: 'Bawang', en: 'Onion' },
+      { emoji: '🧄', name: 'Bawang Putih', en: 'Garlic' },
+      { emoji: '🥬', name: 'Selada', en: 'Lettuce' },
+      { emoji: '🥒', name: 'Labu', en: 'Pumpkin' },
+      { emoji: '🌶️', name: 'Cabai', en: 'Chili' },
+      { emoji: '🍆', name: 'Terong', en: 'Eggplant' },
+      { emoji: '🥑', name: 'Alpukat', en: 'Avocado' },
+      { emoji: '🍠', name: 'Ubi', en: 'Sweet Potato' },
+      { emoji: '🫑', name: 'Paprika', en: 'Bell Pepper' },
+      { emoji: '🥦', name: 'Kembang Kol', en: 'Cauliflower' },
+      { emoji: '🌱', name: 'Bayam', en: 'Spinach' }
+    ];
+
+    const expressions = [
+      { emoji: '😊', name: 'Senang', en: 'Happy' },
+      { emoji: '😢', name: 'Sedih', en: 'Sad' },
+      { emoji: '😠', name: 'Marah', en: 'Angry' },
+      { emoji: '😱', name: 'Takut', en: 'Scared' },
+      { emoji: '😲', name: 'Terkejut', en: 'Surprised' },
+      { emoji: '😴', name: 'Ngantuk', en: 'Sleepy' },
+      { emoji: '🤒', name: 'Sakit', en: 'Sick' },
+      { emoji: '😋', name: 'Lapar', en: 'Hungry' },
+      { emoji: '🤢', name: 'Mual', en: 'Nauseous' },
+      { emoji: '😎', name: 'Keren', en: 'Cool' },
+      { emoji: '🥺', name: 'Minta Maaf', en: 'Sorry' },
+      { emoji: '😍', name: 'Suka', en: 'Love' },
+      { emoji: '🤔', name: 'Bingung', en: 'Confused' },
+      { emoji: '😤', name: 'Kesal', en: 'Frustrated' },
+      { emoji: '🤭', name: 'Malu', en: 'Shy' },
+      { emoji: '😇', name: 'Baik', en: 'Good' },
+      { emoji: '🤩', name: 'Terpesona', en: 'Excited' },
+      { emoji: '😌', name: 'Tenang', en: 'Calm' }
+    ];
+
     // Real animal sounds - HTML5 Audio (all animals)
     const animalSounds = {
       cow: 'sounds/cow.mp3',
@@ -837,6 +961,9 @@
       renderProfesi();
       renderSeaAnimals();
       renderInsects();
+      renderBirds();
+      renderVegetables();
+      renderExpressions();
     }
 
     // Language switcher listeners
@@ -1088,6 +1215,60 @@
       });
     }
     renderInsects();
+
+    // Render Birds
+    function renderBirds() {
+      const birdsGrid = document.getElementById('birdsGrid');
+      birdsGrid.innerHTML = '';
+      birds.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'bird-card';
+        const name = currentLang === 'id' ? b.name : b.en;
+        card.innerHTML = `<span class="bird-emoji">${b.emoji}</span><div class="bird-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        birdsGrid.appendChild(card);
+      });
+    }
+    renderBirds();
+
+    // Render Vegetables
+    function renderVegetables() {
+      const vegetablesGrid = document.getElementById('vegetablesGrid');
+      vegetablesGrid.innerHTML = '';
+      vegetables.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'vegetable-card';
+        const name = currentLang === 'id' ? v.name : v.en;
+        card.innerHTML = `<span class="vegetable-emoji">${v.emoji}</span><div class="vegetable-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        vegetablesGrid.appendChild(card);
+      });
+    }
+    renderVegetables();
+
+    // Render Expressions
+    function renderExpressions() {
+      const expressionsGrid = document.getElementById('expressionsGrid');
+      expressionsGrid.innerHTML = '';
+      expressions.forEach(e => {
+        const card = document.createElement('div');
+        card.className = 'expression-card';
+        const name = currentLang === 'id' ? e.name : e.en;
+        card.innerHTML = `<span class="expression-emoji">${e.emoji}</span><div class="expression-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        expressionsGrid.appendChild(card);
+      });
+    }
+    renderExpressions();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
