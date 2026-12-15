@@ -41,7 +41,15 @@
     .home-header { text-align: center; padding: 0.5rem 0; }
     .home-header h1 { font-size: 2rem; color: #2C3E50; text-shadow: 2px 2px 0 #fff; }
     
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 100%; margin: 0 auto; padding: 0 0.5rem; box-sizing: border-box; }
+    .menu-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); 
+      gap: 0.5rem; 
+      max-width: 100%; 
+      margin: 0 auto; 
+      padding: 0 0.5rem; 
+      box-sizing: border-box; 
+    }
     .menu-btn {
       aspect-ratio: 1;
       border: none;
@@ -575,36 +583,36 @@
     ];
 
     const hijaiyah = [
-      { arabic: 'ا', name: 'Alif' },
-      { arabic: 'ب', name: 'Ba' },
-      { arabic: 'ت', name: 'Ta' },
-      { arabic: 'ث', name: 'Tsa' },
-      { arabic: 'ج', name: 'Jim' },
-      { arabic: 'ح', name: 'Ha' },
-      { arabic: 'خ', name: 'Kha' },
-      { arabic: 'د', name: 'Dal' },
-      { arabic: 'ذ', name: 'Dzal' },
-      { arabic: 'ر', name: 'Ra' },
-      { arabic: 'ز', name: 'Zay' },
-      { arabic: 'س', name: 'Sin' },
-      { arabic: 'ش', name: 'Syin' },
-      { arabic: 'ص', name: 'Shad' },
-      { arabic: 'ض', name: 'Dhad' },
-      { arabic: 'ط', name: 'Tho' },
-      { arabic: 'ظ', name: 'Dzo' },
-      { arabic: 'ع', name: 'Ain' },
-      { arabic: 'غ', name: 'Ghain' },
-      { arabic: 'ف', name: 'Fa' },
-      { arabic: 'ق', name: 'Qaf' },
-      { arabic: 'ك', name: 'Kaf' },
-      { arabic: 'ل', name: 'Lam' },
-      { arabic: 'م', name: 'Mim' },
-      { arabic: 'ن', name: 'Nun' },
-      { arabic: 'و', name: 'Waw' },
-      { arabic: 'ه', name: 'Ha' },
-      { arabic: 'لا', name: 'Lam Alif' },
-      { arabic: 'ء', name: 'Hamzah' },
-      { arabic: 'ي', name: 'Ya' }
+      { arabic: 'ا', name: 'Alif', ar: 'أَلِف' },
+      { arabic: 'ب', name: 'Ba', ar: 'بَاء' },
+      { arabic: 'ت', name: 'Ta', ar: 'تَاء' },
+      { arabic: 'ث', name: 'Tsa', ar: 'ثَاء' },
+      { arabic: 'ج', name: 'Jim', ar: 'جِيم' },
+      { arabic: 'ح', name: 'Ha', ar: 'حَاء' },
+      { arabic: 'خ', name: 'Kha', ar: 'خَاء' },
+      { arabic: 'د', name: 'Dal', ar: 'دَال' },
+      { arabic: 'ذ', name: 'Dzal', ar: 'ذَال' },
+      { arabic: 'ر', name: 'Ra', ar: 'رَاء' },
+      { arabic: 'ز', name: 'Zay', ar: 'زَاي' },
+      { arabic: 'س', name: 'Sin', ar: 'سِين' },
+      { arabic: 'ش', name: 'Syin', ar: 'شِين' },
+      { arabic: 'ص', name: 'Shad', ar: 'صَاد' },
+      { arabic: 'ض', name: 'Dhad', ar: 'ضَاد' },
+      { arabic: 'ط', name: 'Tho', ar: 'طَاء' },
+      { arabic: 'ظ', name: 'Dzo', ar: 'ظَاء' },
+      { arabic: 'ع', name: 'Ain', ar: 'عَيْن' },
+      { arabic: 'غ', name: 'Ghain', ar: 'غَيْن' },
+      { arabic: 'ف', name: 'Fa', ar: 'فَاء' },
+      { arabic: 'ق', name: 'Qaf', ar: 'قَاف' },
+      { arabic: 'ك', name: 'Kaf', ar: 'كَاف' },
+      { arabic: 'ل', name: 'Lam', ar: 'لَام' },
+      { arabic: 'م', name: 'Mim', ar: 'مِيم' },
+      { arabic: 'ن', name: 'Nun', ar: 'نُون' },
+      { arabic: 'و', name: 'Waw', ar: 'وَاو' },
+      { arabic: 'ه', name: 'Ha', ar: 'هَاء' },
+      { arabic: 'لا', name: 'Lam Alif', ar: 'لَام أَلِف' },
+      { arabic: 'ء', name: 'Hamzah', ar: 'هَمْزَة' },
+      { arabic: 'ي', name: 'Ya', ar: 'يَاء' }
     ];
 
     const profesi = [
@@ -716,7 +724,9 @@
     function speak(text, lang) {
       if ('speechSynthesis' in window) {
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = lang === 'id' ? 'id-ID' : 'en-US';
+        if (lang === 'id') utter.lang = 'id-ID';
+        else if (lang === 'ar') utter.lang = 'ar-SA';
+        else utter.lang = 'en-US';
         utter.rate = 0.9;
         utter.pitch = 1.2;
         speechSynthesis.cancel();
@@ -930,7 +940,7 @@
         card.className = 'hijaiyah-card';
         card.innerHTML = `<span class="hijaiyah-emoji" style="font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C;">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
         card.addEventListener('click', () => {
-          speak(h.name, 'id');
+          speak(h.ar, 'ar');
           showCelebration('✨');
         });
         hijaiyahGrid.appendChild(card);
