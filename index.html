@@ -970,9 +970,13 @@
 
     function showCelebration(emoji) {
       const el = document.getElementById('celebration');
-      el.textContent = emoji;
+      // Pastikan emoji selalu ada, gunakan '🎉' sebagai fallback
+      el.textContent = emoji || '🎉';
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 800);
+      // Tahan 2 detik lalu gradual hilang
+      setTimeout(() => el.classList.remove('show'), 2000);
+      // Opsional: hilang jika user klik sembarangan
+      el.onclick = () => el.classList.remove('show');
     }
 
     // Language state
@@ -1037,7 +1041,6 @@
     document.querySelectorAll('[data-screen]').forEach(btn => {
       btn.addEventListener('click', () => {
         showScreen(btn.dataset.screen);
-        showCelebration(b.emoji);
       });
     });
 
@@ -1203,7 +1206,7 @@
         card.innerHTML = `<span class="hijaiyah-emoji" style="font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C;">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
         card.addEventListener('click', () => {
           speak(h.ar, 'ar');
-          showCelebration(b.emoji);
+          showCelebration(h.arabic);
         });
         hijaiyahGrid.appendChild(card);
       });
@@ -1221,7 +1224,7 @@
         card.innerHTML = `<span class="profesi-emoji">${p.emoji}</span><div class="profesi-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration(b.emoji);
+          showCelebration(p.emoji);
         });
         profesiGrid.appendChild(card);
       });
@@ -1239,7 +1242,7 @@
         card.innerHTML = `<span class="sea-animal-emoji">${s.emoji}</span><div class="sea-animal-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration(b.emoji);
+          showCelebration(s.emoji);
         });
         seaAnimalsGrid.appendChild(card);
       });
@@ -1257,7 +1260,7 @@
         card.innerHTML = `<span class="insect-emoji">${i.emoji}</span><div class="insect-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration(b.emoji);
+          showCelebration(i.emoji);
         });
         insectsGrid.appendChild(card);
       });
@@ -1293,7 +1296,7 @@
         card.innerHTML = `<span class="vegetable-emoji">${v.emoji}</span><div class="vegetable-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration(b.emoji);
+          showCelebration(v.emoji);
         });
         vegetablesGrid.appendChild(card);
       });
@@ -1311,7 +1314,7 @@
         card.innerHTML = `<span class="expression-emoji">${e.emoji}</span><div class="expression-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration(b.emoji);
+          showCelebration(e.emoji);
         });
         expressionsGrid.appendChild(card);
       });
