@@ -1278,6 +1278,7 @@
         card.innerHTML = `<span class="bird-emoji">${b.emoji}</span><div class="bird-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
+          setTimeout(() => playAnimalSound(b.soundType), 300);
           showCelebration(b.emoji);
         });
         birdsGrid.appendChild(card);
