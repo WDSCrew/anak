@@ -38,22 +38,22 @@
     .screen.active { display: block; }
     
     /* Home Screen */
-    .home-header { text-align: center; padding: 1rem 0; }
-    .home-header h1 { font-size: 2.5rem; color: #2C3E50; text-shadow: 2px 2px 0 #fff; }
+    .home-header { text-align: center; padding: 0.5rem 0; }
+    .home-header h1 { font-size: 2rem; color: #2C3E50; text-shadow: 2px 2px 0 #fff; }
     
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 500px; margin: 0 auto; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; max-width: 100%; margin: 0 auto; padding: 0 0.5rem; box-sizing: border-box; }
     .menu-btn {
       aspect-ratio: 1;
       border: none;
-      border-radius: 24px;
-      font-size: 3rem;
+      border-radius: 20px;
+      font-size: 2.2rem;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 6px 0 rgba(0,0,0,0.15), 0 10px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.1);
       transition: all 0.1s;
       background: white;
     }
-    .menu-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.1); }
+    .menu-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1); }
     .menu-btn.animals { background: linear-gradient(135deg, #FFD54F, #FFA726); }
     .menu-btn.colors { background: linear-gradient(135deg, #EF5350, #EC407A); }
     .menu-btn.shapes { background: linear-gradient(135deg, #66BB6A, #42A5F5); }
@@ -64,7 +64,7 @@
     .menu-btn.transport { background: linear-gradient(135deg, #2196F3, #42A5F5); }
     .menu-btn.hijaiyah { background: linear-gradient(135deg, #9C27B0, #BA68C8); }
     .menu-btn.profesi { background: linear-gradient(135deg, #795548, #8D6E63); }
-    .menu-btn span { display: block; font-size: 1rem; margin-top: 0.5rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
+    .menu-btn span { display: block; font-size: 0.85rem; margin-top: 0.3rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
     .activity-header {
@@ -148,7 +148,8 @@
     .family-emoji,
     .food-emoji,
     .transport-emoji,
-    .profesi-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .profesi-emoji,
+    .hijaiyah-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .hijaiyah-arabic { font-size: 5rem; display: block; margin-bottom: 0.25rem; font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C; }
     .animal-name,
     .shape-name,
@@ -927,7 +928,7 @@
       hijaiyah.forEach(h => {
         const card = document.createElement('div');
         card.className = 'hijaiyah-card';
-        card.innerHTML = `<span class="hijaiyah-arabic">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
+        card.innerHTML = `<span class="hijaiyah-emoji" style="font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C;">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
         card.addEventListener('click', () => {
           speak(h.name, 'id');
           showCelebration('✨');
