@@ -1037,7 +1037,7 @@
     document.querySelectorAll('[data-screen]').forEach(btn => {
       btn.addEventListener('click', () => {
         showScreen(btn.dataset.screen);
-        showCelebration('✨');
+        showCelebration(b.emoji);
       });
     });
 
@@ -1203,7 +1203,7 @@
         card.innerHTML = `<span class="hijaiyah-emoji" style="font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C;">${h.arabic}</span><div class="hijaiyah-name">${h.name}</div>`;
         card.addEventListener('click', () => {
           speak(h.ar, 'ar');
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         hijaiyahGrid.appendChild(card);
       });
@@ -1221,7 +1221,7 @@
         card.innerHTML = `<span class="profesi-emoji">${p.emoji}</span><div class="profesi-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         profesiGrid.appendChild(card);
       });
@@ -1239,7 +1239,7 @@
         card.innerHTML = `<span class="sea-animal-emoji">${s.emoji}</span><div class="sea-animal-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         seaAnimalsGrid.appendChild(card);
       });
@@ -1257,7 +1257,7 @@
         card.innerHTML = `<span class="insect-emoji">${i.emoji}</span><div class="insect-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         insectsGrid.appendChild(card);
       });
@@ -1275,7 +1275,7 @@
         card.innerHTML = `<span class="bird-emoji">${b.emoji}</span><div class="bird-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         birdsGrid.appendChild(card);
       });
@@ -1293,7 +1293,7 @@
         card.innerHTML = `<span class="vegetable-emoji">${v.emoji}</span><div class="vegetable-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         vegetablesGrid.appendChild(card);
       });
@@ -1311,7 +1311,7 @@
         card.innerHTML = `<span class="expression-emoji">${e.emoji}</span><div class="expression-name">${name}</div>`;
         card.addEventListener('click', () => {
           speak(name, currentLang);
-          showCelebration('✨');
+          showCelebration(b.emoji);
         });
         expressionsGrid.appendChild(card);
       });
