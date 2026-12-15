@@ -72,6 +72,8 @@
     .menu-btn.transport { background: linear-gradient(135deg, #2196F3, #42A5F5); }
     .menu-btn.hijaiyah { background: linear-gradient(135deg, #9C27B0, #BA68C8); }
     .menu-btn.profesi { background: linear-gradient(135deg, #795548, #8D6E63); }
+    .menu-btn.sea-animals { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+    .menu-btn.insects { background: linear-gradient(135deg, #8BC34A, #689F38); }
     .menu-btn span { display: block; font-size: 0.85rem; margin-top: 0.3rem; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); font-weight: bold; }
     
     /* Activity Screens */
@@ -118,7 +120,9 @@
     .food-grid,
     .transport-grid,
     .hijaiyah-grid,
-    .profesi-grid {
+    .profesi-grid,
+    .sea-animals-grid,
+    .insects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
@@ -135,7 +139,9 @@
     .food-card,
     .transport-card,
     .hijaiyah-card,
-    .profesi-card {
+    .profesi-card,
+    .sea-animal-card,
+    .insect-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -149,6 +155,8 @@
     .transport-card:active { transform: scale(0.95); border-color: #2196F3; }
     .hijaiyah-card:active { transform: scale(0.95); border-color: #9C27B0; }
     .profesi-card:active { transform: scale(0.95); border-color: #795548; }
+    .sea-animal-card:active { transform: scale(0.95); border-color: #00BCD4; }
+    .insect-card:active { transform: scale(0.95); border-color: #8BC34A; }
     .animal-emoji,
     .shape-emoji,
     .fruit-emoji,
@@ -157,7 +165,9 @@
     .food-emoji,
     .transport-emoji,
     .profesi-emoji,
-    .hijaiyah-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+    .hijaiyah-emoji,
+    .sea-animal-emoji,
+    .insect-emoji { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
     .hijaiyah-arabic { font-size: 5rem; display: block; margin-bottom: 0.25rem; font-family: 'Amiri', 'Traditional Arabic', serif; color: #4A148C; }
     .animal-name,
     .shape-name,
@@ -167,7 +177,9 @@
     .food-name,
     .transport-name,
     .hijaiyah-name,
-    .profesi-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
+    .profesi-name,
+    .sea-animal-name,
+    .insect-name { font-size: 1.2rem; font-weight: bold; color: #2C3E50; }
     .fruit-color { font-size: 1rem; color: #666; margin-top: 0.25rem; }
 
     /* Number display - large styled numbers */
@@ -268,6 +280,8 @@
       <button class="menu-btn transport" data-screen="transport">🚌<span>Transportasi</span></button>
       <button class="menu-btn hijaiyah" data-screen="hijaiyah">📿<span>Hijaiyah</span></button>
       <button class="menu-btn profesi" data-screen="profesi">👷<span>Profesi</span></button>
+      <button class="menu-btn sea-animals" data-screen="sea-animals">🐠<span>Hewan Laut</span></button>
+      <button class="menu-btn insects" data-screen="insects">🦋<span>Serangga</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
   </div>
@@ -406,6 +420,34 @@
       <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="profesi-grid" id="profesiGrid"></div>
+  </div>
+
+  <!-- Sea Animals Screen -->
+  <div class="screen" id="sea-animals">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🐠 Hewan Laut</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="sea-animals-grid" id="seaAnimalsGrid"></div>
+  </div>
+
+  <!-- Insects Screen -->
+  <div class="screen" id="insects">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">🦋 Serangga</h2>
+      <div style="width:50px"></div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+    <div class="insects-grid" id="insectsGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -635,6 +677,47 @@
       { emoji: '👨‍🔧', name: 'Mekanik', en: 'Mechanic' }
     ];
 
+    const seaAnimals = [
+      { emoji: '🐠', name: 'Ikan', en: 'Fish' },
+      { emoji: '🐟', name: 'Ikan Emas', en: 'Goldfish' },
+      { emoji: '🐬', name: 'Lumba-lumba', en: 'Dolphin' },
+      { emoji: '🐳', name: 'Paus', en: 'Whale' },
+      { emoji: '🦈', name: 'Hiu', en: 'Shark' },
+      { emoji: '🐙', name: 'Gurita', en: 'Octopus' },
+      { emoji: '🦑', name: 'Cumi-cumi', en: 'Squid' },
+      { emoji: '🦐', name: 'Udang', en: 'Shrimp' },
+      { emoji: '🦞', name: 'Kepiting', en: 'Lobster' },
+      { emoji: '🦀', name: 'Kepiting', en: 'Crab' },
+      { emoji: '🐢', name: 'Penyu', en: 'Sea Turtle' },
+      { emoji: '🐚', name: 'Kerang', en: 'Seashell' },
+      { emoji: '🪸', name: 'Terumbu Karang', en: 'Coral' },
+      { emoji: '🪼', name: 'Ubur-ubur', en: 'Jellyfish' },
+      { emoji: '🦭', name: 'Lumba-lumba Laut', en: 'Seal' },
+      { emoji: '🦦', name: 'Berang-berang Laut', en: 'Sea Otter' },
+      { emoji: '🐋', name: 'Paus Biru', en: 'Blue Whale' },
+      { emoji: '🦑', name: 'Cumi Raksasa', en: 'Giant Squid' }
+    ];
+
+    const insects = [
+      { emoji: '🦋', name: 'Kupu-kupu', en: 'Butterfly' },
+      { emoji: '🐝', name: 'Lebah', en: 'Bee' },
+      { emoji: '🐜', name: 'Semut', en: 'Ant' },
+      { emoji: '🐞', name: 'Kumbang', en: 'Ladybug' },
+      { emoji: '🦗', name: 'Jangkrik', en: 'Cricket' },
+      { emoji: '🦟', name: 'Nyamuk', en: 'Mosquito' },
+      { emoji: '🕷️', name: 'Laba-laba', en: 'Spider' },
+      { emoji: '🦂', name: 'Kalajengking', en: 'Scorpion' },
+      { emoji: '🐛', name: 'Ulat', en: 'Caterpillar' },
+      { emoji: '🪲', name: 'Kumbang Rhino', en: 'Beetle' },
+      { emoji: '🪳', name: 'Kecoa', en: 'Cockroach' },
+      { emoji: '🪰', name: 'Lalat', en: 'Fly' },
+      { emoji: '🦠', name: 'Bakteri', en: 'Microbe' },
+      { emoji: '🦋', name: 'Ngengat', en: 'Moth' },
+      { emoji: '🐌', name: 'Keong', en: 'Snail' },
+      { emoji: '🪱', name: 'Cacing', en: 'Worm' },
+      { emoji: '🕸️', name: 'Jaring Laba-laba', en: 'Spider Web' }
+    ];
+
     // Real animal sounds - HTML5 Audio (all animals)
     const animalSounds = {
       cow: 'sounds/cow.mp3',
@@ -752,6 +835,8 @@
       renderTransport();
       renderHijaiyah();
       renderProfesi();
+      renderSeaAnimals();
+      renderInsects();
     }
 
     // Language switcher listeners
@@ -967,6 +1052,42 @@
       });
     }
     renderProfesi();
+
+    // Render Sea Animals
+    function renderSeaAnimals() {
+      const seaAnimalsGrid = document.getElementById('seaAnimalsGrid');
+      seaAnimalsGrid.innerHTML = '';
+      seaAnimals.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'sea-animal-card';
+        const name = currentLang === 'id' ? s.name : s.en;
+        card.innerHTML = `<span class="sea-animal-emoji">${s.emoji}</span><div class="sea-animal-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        seaAnimalsGrid.appendChild(card);
+      });
+    }
+    renderSeaAnimals();
+
+    // Render Insects
+    function renderInsects() {
+      const insectsGrid = document.getElementById('insectsGrid');
+      insectsGrid.innerHTML = '';
+      insects.forEach(i => {
+        const card = document.createElement('div');
+        card.className = 'insect-card';
+        const name = currentLang === 'id' ? i.name : i.en;
+        card.innerHTML = `<span class="insect-emoji">${i.emoji}</span><div class="insect-name">${name}</div>`;
+        card.addEventListener('click', () => {
+          speak(name, currentLang);
+          showCelebration('✨');
+        });
+        insectsGrid.appendChild(card);
+      });
+    }
+    renderInsects();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
