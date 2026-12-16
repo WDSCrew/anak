@@ -6,7 +6,7 @@ Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konse
 
 ## Fitur
 
-- **16 menu belajar** — total 289 item + 60 pasangan berlawanan (30 pasangan) (lihat tabel di bawah)
+- **15 menu belajar** — total 289 item (lihat daftar di bawah)
 - **Suara asli** — setiap hewan/burung punya file MP3 asli (CC0 dari Internet Archive). Klik kartu → suara hewan/burung berbunyi.
 - **TTS** — nama kartu dibaca dengan Text-to-Speech (Indonesia/Inggris, tergantung pengubahan bahasa).
 - **Celebration emoji** — saat kartu ditekan, emoji tersebut muncul animasi.
