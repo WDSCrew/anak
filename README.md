@@ -6,7 +6,7 @@ Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konse
 
 ## Fitur
 
-- **15 menu belajar** — total 289 item (lihat tabel di bawah)
+- **16 menu belajar** — total 289 item + 60 pasangan berlawanan (30 pasangan) (lihat tabel di bawah)
 - **Suara asli** — setiap hewan/burung punya file MP3 asli (CC0 dari Internet Archive). Klik kartu → suara hewan/burung berbunyi.
 - **TTS** — nama kartu dibaca dengan Text-to-Speech (Indonesia/Inggris, tergantung pengubahan bahasa).
 - **Celebration emoji** — saat kartu ditekan, emoji tersebut muncul animasi.
@@ -46,6 +46,10 @@ Kupu-kupu, Lebah, Semut, Kumbang, Jangkrik, Belalang, Nyamuk, Siput, Laba-laba, 
 
 ### 😊 Ekspresi (18 item)
 Senang, Sedih, Marah, Takut, Terkejut, Ngantuk, Sakit, Lapar, Mual, Keren, Minta Maaf, Suka, Bingung, Kesal, Malu, Baik, Terpesona, Tenang.
+
+
+### 🔄 Pasangan Berlawanan (30 pasangan / 60 item)
+30 pasangan konsep berlawanan: Besar/Kecil, Panjang/Pendek, Tebal/Tipis, Tinggi/Rendah, Ringan/Berat, Panas/Dingin, Hitam/Putih, Mudah/Sulit, Murah/Mahal, Dalam/Luar, Buka/Tutup, Maju/Mundur, Sekarang/Nanti, Pagi/Malam, Keras/Lembut, Kasar/Halus, Bersih/Kotor, Manis/Asam, Cepat/Lambat, Kecil/Tua, Kering/Lembab, Banyak/Sedikit, Nada Tinggi/Rendah, Baru/Lama, Penuh/Kosong, Sebelum/Sesudah, Naik/Turun, Kiri/Kanan, Atas/Bawah, Depan/Belakang.
 
 ### ✍️ Hijaiyah (30 item)
 30 huruf Arab: Alif, Ba, Ta, Tsa, Jim, Ha, Kha, Dal, Dzal, Ra, Zay, Sin, Syin, Shad, Dhad, Tho, Dzo, Ain, Ghain, Fa, Qaf, Kaf, Lam, Mim, Nun, Waw, Ha, Lam Alif, Hamzah, Ya (disertai bentuk Arab dan transliterasi).

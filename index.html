@@ -135,6 +135,72 @@
       padding: 0 0.5rem;
       box-sizing: border-box;
     }
+    /* Pasangan Berlawanan (Version 2) */
+    .pasangan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 0 0.5rem;
+      box-sizing: border-box;
+    }
+    .pair-section {
+      background: white;
+      border-radius: 20px;
+      padding: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .pair-section:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .pair-label {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #2C3E50;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .pair-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .pair-card {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 16px;
+      padding: 1rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .pair-card:active {
+      transform: scale(0.95);
+      border-color: #FFD54F;
+    }
+    .pair-card .pair-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .pair-card .pair-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #2C3E50;
+    }
+    @media (max-width: 400px) {
+      .pair-cards {
+        grid-template-columns: 1fr;
+      }
+    }
     
     /* Unified Card Style (like Animals) */
     .animal-card,
@@ -324,6 +390,7 @@
       <button class="menu-btn numbers" data-screen="numbers">1️⃣<span>Angka</span></button>
       <!-- Agama -->
       <button class="menu-btn hijaiyah" data-screen="hijaiyah">📿<span>Hijaiyah</span></button>
+      <button class="menu-btn pasangan" data-screen="pasangan">🔄<span>Pasangan Berlawanan</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
     <div class="credits-inline">
@@ -536,6 +603,19 @@
       <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
     </div>
     <div class="expressions-grid" id="expressionsGrid"></div>
+  </div>
+
+    <!-- Opposite Pairs Screen (Version 2) -->
+  <div class="screen" id="pasangan">
+    <div class="activity-header">
+      <button class="back-btn" data-back="home">⬅</button>
+      <h2 class="activity-title">Pasangan Berlawanan</h2>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="id">🇮🇩 ID</button>
+        <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+      </div>
+    </div>
+    <div class="pasangan-grid" id="pasanganGrid"></div>
   </div>
 
   <div class="celebration" id="celebration"></div>
@@ -892,6 +972,171 @@
       { emoji: '😌', name: 'Tenang', en: 'Calm' }
     ];
 
+    // Pasangan Berlawanan (Opposite Pairs) - Version 2
+    const oppositePairs = [
+      // Bentuk/ukuran
+      { label: 'Besar/Kecil', labelEn: 'Big/Small', icon: '🔍',
+        items: [
+          { id: 'besar', name: 'Besar', en: 'Big' },
+          { id: 'kecil', name: 'Kecil', en: 'Small' }
+        ]},
+      { label: 'Panjang/Pendek', labelEn: 'Long/Short', icon: '📏',
+        items: [
+          { id: 'panjang', name: 'Panjang', en: 'Long' },
+          { id: 'pendek', name: 'Pendek', en: 'Short' }
+        ]},
+      { label: 'Tebal/Tipis', labelEn: 'Thick/Thin', icon: '📄',
+        items: [
+          { id: 'tebal', name: 'Tebal', en: 'Thick' },
+          { id: 'tipis', name: 'Tipis', en: 'Thin' }
+        ]},
+      { label: 'Tinggi/Rendah', labelEn: 'Tall/Short', icon: '⛰️',
+        items: [
+          { id: 'tinggi', name: 'Tinggi', en: 'Tall' },
+          { id: 'rendah', name: 'Rendah', en: 'Low' }
+        ]},
+      { label: 'Ringan/Berat', labelEn: 'Light/Heavy', icon: '⚖️',
+        items: [
+          { id: 'ringan', name: 'Ringan', en: 'Light' },
+          { id: 'berat', name: 'Berat', en: 'Heavy' }
+        ]},
+      // Suhu/warna
+      { label: 'Panas/Dingin', labelEn: 'Hot/Cold', icon: '🌡️',
+        items: [
+          { id: 'panas', name: 'Panas', en: 'Hot' },
+          { id: 'dingin', name: 'Dingin', en: 'Cold' }
+        ]},
+      { label: 'Hitam/Putih', labelEn: 'Black/White', icon: '⚫⚪',
+        items: [
+          { id: 'hitam', name: 'Hitam', en: 'Black' },
+          { id: 'putih', name: 'Putih', en: 'White' }
+        ]},
+      // Kesulitan/harga
+      { label: 'Mudah/Sulit', labelEn: 'Easy/Hard', icon: '🎯',
+        items: [
+          { id: 'mudah', name: 'Mudah', en: 'Easy' },
+          { id: 'sulit', name: 'Sulit', en: 'Hard' }
+        ]},
+      { label: 'Murah/Mahal', labelEn: 'Cheap/Expensive', icon: '💰',
+        items: [
+          { id: 'murah', name: 'Murah', en: 'Cheap' },
+          { id: 'mahal', name: 'Mahal', en: 'Expensive' }
+        ]},
+      // Di dalam/luar/buka
+      { label: 'Dalam/Luar', labelEn: 'Inside/Outside', icon: '🏠',
+        items: [
+          { id: 'dalam', name: 'Dalam', en: 'Inside' },
+          { id: 'luar', name: 'Luar', en: 'Outside' }
+        ]},
+      { label: 'Buka/Tutup', labelEn: 'Open/Closed', icon: '🚪',
+        items: [
+          { id: 'buka', name: 'Buka', en: 'Open' },
+          { id: 'tutup', name: 'Tutup', en: 'Closed' }
+        ]},
+      { label: 'Maju/Mundur', labelEn: 'Forward/Backward', icon: '🧭',
+        items: [
+          { id: 'maju', name: 'Maju', en: 'Forward' },
+          { id: 'mundur', name: 'Mundur', en: 'Backward' }
+        ]},
+      // Waktu
+      { label: 'Sekarang/Nanti', labelEn: 'Now/Later', icon: '⏰',
+        items: [
+          { id: 'sekarang', name: 'Sekarang', en: 'Now' },
+          { id: 'nanti', name: 'Nanti', en: 'Later' }
+        ]},
+      { label: 'Pagi/Malam', labelEn: 'Morning/Night', icon: '🌅🌙',
+        items: [
+          { id: 'pagi', name: 'Pagi', en: 'Morning' },
+          { id: 'malam', name: 'Malam', en: 'Night' }
+        ]},
+      // Tekstur/material
+      { label: 'Keras/Lembut', labelEn: 'Hard/Soft', icon: '☕',
+        items: [
+          { id: 'keras', name: 'Keras', en: 'Hard' },
+          { id: 'lembut', name: 'Lembut', en: 'Soft' }
+        ]},
+      { label: 'Kasar/Halus', labelEn: 'Coarse/Fine', icon: '🧵',
+        items: [
+          { id: 'kasar', name: 'Kasar', en: 'Coarse' },
+          { id: 'halus', name: 'Halus', en: 'Fine' }
+        ]},
+      { label: 'Bersih/Kotor', labelEn: 'Clean/Dirty', icon: '🧼',
+        items: [
+          { id: 'bersih', name: 'Bersih', en: 'Clean' },
+          { id: 'kotor', name: 'Kotor', en: 'Dirty' }
+        ]},
+      // Rasa/kecepatan
+      { label: 'Manis/Asam', labelEn: 'Sweet/Sour', icon: '🍯',
+        items: [
+          { id: 'manis', name: 'Manis', en: 'Sweet' },
+          { id: 'asam', name: 'Asam', en: 'Sour' }
+        ]},
+      { label: 'Cepat/Lambat', labelEn: 'Fast/Slow', icon: '💨',
+        items: [
+          { id: 'cepat', name: 'Cepat', en: 'Fast' },
+          { id: 'lambat', name: 'Lambat', en: 'Slow' }
+        ]},
+      // Usia/kelembapan
+      { label: 'Kecil/Tua', labelEn: 'Young/Old', icon: '🍼',
+        items: [
+          { id: 'kecil2', name: 'Kecil', en: 'Young' },
+          { id: 'tua', name: 'Tua', en: 'Old' }
+        ]},
+      { label: 'Kering/Lembab', labelEn: 'Dry/Wet', icon: '💧',
+        items: [
+          { id: 'kering', name: 'Kering', en: 'Dry' },
+          { id: 'lembab', name: 'Lembab', en: 'Wet' }
+        ]},
+      // Jumlah/nada/baru
+      { label: 'Banyak/Sedikit', labelEn: 'Many/Few', icon: '🔢',
+        items: [
+          { id: 'banyak', name: 'Banyak', en: 'Many' },
+          { id: 'sedikit', name: 'Sedikit', en: 'Few' }
+        ]},
+      { label: 'Nada Tinggi/Rendah', labelEn: 'High/Low (sound)', icon: '🎵',
+        items: [
+          { id: 'nada-tinggi', name: 'Nada Tinggi', en: 'High pitch' },
+          { id: 'nada-rendah', name: 'Nada Rendah', en: 'Low pitch' }
+        ]},
+      { label: 'Baru/Lama', labelEn: 'New/Old', icon: '🆕',
+        items: [
+          { id: 'baru', name: 'Baru', en: 'New' },
+          { id: 'lama', name: 'Lama', en: 'Old' }
+        ]},
+      // Penuh/sebelum/mengangkat
+      { label: 'Penuh/Kosong', labelEn: 'Full/Empty', icon: '🧺',
+        items: [
+          { id: 'penuh', name: 'Penuh', en: 'Full' },
+          { id: 'kosong', name: 'Kosong', en: 'Empty' }
+        ]},
+      { label: 'Sebelum/Sesudah', labelEn: 'Before/After', icon: '🕐',
+        items: [
+          { id: 'sebelum', name: 'Sebelum', en: 'Before' },
+          { id: 'sesudah', name: 'Sesudah', en: 'After' }
+        ]},
+      { label: 'Naik/Turun', labelEn: 'Up/Down', icon: '⏫',
+        items: [
+          { id: 'naik', name: 'Naik', en: 'Up' },
+          { id: 'turun', name: 'Turun', en: 'Down' }
+        ]},
+      // Spatial
+      { label: 'Kiri/Kanan', labelEn: 'Left/Right', icon: '↔️',
+        items: [
+          { id: 'kiri', name: 'Kiri', en: 'Left' },
+          { id: 'kanan', name: 'Kanan', en: 'Right' }
+        ]},
+      { label: 'Atas/Bawah', labelEn: 'Top/Bottom', icon: '⬆️⬇️',
+        items: [
+          { id: 'atas', name: 'Atas', en: 'Top' },
+          { id: 'bawah', name: 'Bawah', en: 'Bottom' }
+        ]},
+      { label: 'Depan/Belakang', labelEn: 'Front/Back', icon: '🔄',
+        items: [
+          { id: 'depan', name: 'Depan', en: 'Front' },
+          { id: 'belakang', name: 'Belakang', en: 'Back' }
+        ]}
+    ];
+
     // Real animal sounds - HTML5 Audio (all animals)
     const animalSounds = {
       cow: 'sounds/cow.mp3',
@@ -1034,6 +1279,7 @@
       renderBirds();
       renderVegetables();
       renderExpressions();
+      renderOppositePairs();
     }
 
     // Language switcher listeners
@@ -1361,6 +1607,34 @@
       });
     }
     renderExpressions();
+
+    function renderOppositePairs() {
+      const grid = document.getElementById('pasanganGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      oppositePairs.forEach(pair => {
+        const section = document.createElement('div');
+        section.className = 'pair-section';
+        const label = currentLang === 'id' ? pair.label : pair.labelEn;
+        section.innerHTML = `<div class="pair-label">${pair.icon} ${label}</div>`;
+        const cardsContainer = document.createElement('div');
+        cardsContainer.className = 'pair-cards';
+        pair.items.forEach(item => {
+          const card = document.createElement('button');
+          card.className = 'pair-card';
+          const name = currentLang === 'id' ? item.name : item.en;
+          card.innerHTML = `<span class="pair-emoji">${pair.icon}</span><span class="pair-name">${name}</span>`;
+          card.addEventListener('click', () => {
+            speak(name, currentLang);
+            showCelebration(pair.icon);
+          });
+          cardsContainer.appendChild(card);
+        });
+        section.appendChild(cardsContainer);
+        grid.appendChild(section);
+      });
+    }
+    renderOppositePairs();
 
     // Floating bubbles
     const bubblesContainer = document.getElementById('bubbles');
