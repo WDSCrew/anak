@@ -1310,6 +1310,14 @@
             audioCache.bird.src = soundFile;
             audioCache.bird.currentTime = 0;
             audioCache.bird.play();
+            // Max 3 seconds playback
+            const maxDuration = 3000;
+            const timeoutId = setTimeout(() => {
+              audioCache.bird.pause();
+              audioCache.bird.currentTime = 0;
+            }, maxDuration);
+            audioCache.bird.addEventListener('ended', () => clearTimeout(timeoutId), { once: true });
+            audioCache.bird.addEventListener('pause', () => clearTimeout(timeoutId), { once: true });
           }, 300);
           showCelebration(b.emoji);
         });
