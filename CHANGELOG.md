@@ -82,3 +82,18 @@ ad0ace8 2026-12-16 fix: bird sounds now play from dedicated bird.mp3
 4a04c01 2026-12-16 fix: bird card click now reloads the correct sound source
 8312ae5 2026-12-16 feat: replace chick and duckling sounds with actual baby bird recordings
 db6865e 2026-12-16 fix: trim leading/trailing silence from all sound files
+---
+
+## Riwayat (2026-12-16)
+
+### Dokumentasi
+- `93e61bb` - docs: expand README with full per-menu content listing
+- `68d85e8` - docs: add README with app overview, features, and structure
+- `b116c83` - docs: add CHANGELOG.md with full commit history
+
+### Fitur
+- `db6865e` - fix: trim silence from all sound files
+
+### Perubahan sebelumnya
+- `189f672` - feat: add two new menus (Hewan Laut and Serangga)
+- `d890484` - feat: initial anak site setup
