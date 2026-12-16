@@ -1288,7 +1288,8 @@
               duckling: 'sounds/duckling.mp3', dodo: 'sounds/dodo.mp3'
             };
             const soundFile = soundFiles[b.soundType] || 'sounds/bird.mp3';
-            if (!audioCache.bird) audioCache.bird = new Audio(soundFile);
+            if (!audioCache.bird) audioCache.bird = new Audio();
+            audioCache.bird.src = soundFile;
             audioCache.bird.currentTime = 0;
             audioCache.bird.play();
           }, 300);
