@@ -293,6 +293,18 @@
     .footer-links { margin: 0.8rem 0 !important; }
     .footer-links a { margin: 0 0.6rem; font-weight: bold; }
     .footer-credits { font-size: 0.8rem; color: #888; }
+
+    /* Inline credits on home screen */
+    .credits-inline {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: #777;
+      line-height: 1.5;
+      padding: 0 1rem;
+    }
+    .credits-inline a { color: #1976D2; text-decoration: none; }
+    .credits-inline a:hover { text-decoration: underline; }
 </style>
 </head>
 <body class="home-visible">
@@ -329,6 +341,10 @@
       <button class="menu-btn hijaiyah" data-screen="hijaiyah">📿<span>Hijaiyah</span></button>
     </div>
     <div class="hint">Sentuh gambar untuk bermain!</div>
+    <div class="credits-inline">
+      🏷️ <strong>Dunia Anak</strong> dibuat oleh <a href="https://github.com/WDSCrew" target="_blank" rel="noopener">WDSCrew</a> untuk Hafsya •
+      Suara hewan & burung: <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a> (CC0)
+    </div>
   </div>
 
   <!-- Animals Screen -->
@@ -1387,15 +1403,6 @@
     }
   </script>
 
-  <footer class="site-footer">
-    <p>🏷️ <strong>Dunia Anak</strong> dibuat oleh <a href="https://github.com/WDSCrew" target="_blank" rel="noopener">WDSCrew</a> untuk Hafsya.</p>
-    <p class="footer-links">
-      <a href="https://github.com/WDSCrew/anak" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://anak.wdscrew.my.id" target="_blank" rel="noopener">Live</a>
-    </p>
-    <p class="footer-credits">
-      Suara hewan & burung: <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a> (CC0) &bull; Dibuat dengan ❤️ untuk anak
-    </p>
-  </footer>
+
 </body>
 </html>
