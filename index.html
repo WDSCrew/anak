@@ -1279,7 +1279,16 @@
         card.addEventListener('click', () => {
           speak(name, currentLang);
           setTimeout(() => {
-            if (!audioCache.bird) audioCache.bird = new Audio('sounds/bird.mp3');
+            const soundFiles = {
+              bird: 'sounds/bird.mp3', eagle: 'sounds/eagle.mp3', owl: 'sounds/owl.mp3',
+              parrot: 'sounds/parrot.mp3', penguin: 'sounds/penguin.mp3', swan: 'sounds/swan.mp3',
+              flamingo: 'sounds/flamingo.mp3', chick: 'sounds/chick.mp3', chicken: 'sounds/chicken.mp3',
+              rooster: 'sounds/rooster.mp3', turkey: 'sounds/turkey.mp3', crow: 'sounds/crow.mp3',
+              duck: 'sounds/duck.mp3', dove: 'sounds/dove.mp3', peacock: 'sounds/peacock.mp3',
+              duckling: 'sounds/duckling.mp3', dodo: 'sounds/dodo.mp3'
+            };
+            const soundFile = soundFiles[b.soundType] || 'sounds/bird.mp3';
+            if (!audioCache.bird) audioCache.bird = new Audio(soundFile);
             audioCache.bird.currentTime = 0;
             audioCache.bird.play();
           }, 300);
