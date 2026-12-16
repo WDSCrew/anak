@@ -128,80 +128,14 @@
     .insects-grid,
     .birds-grid,
     .vegetables-grid,
-    .expressions-grid {
+    .expressions-grid,
+    .pasangan-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
       gap: 0.75rem;
       padding: 0 0.5rem;
       box-sizing: border-box;
     }
-    /* Pasangan Berlawanan (Version 2) */
-    .pasangan-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: 0 0.5rem;
-      box-sizing: border-box;
-    }
-    .pair-section {
-      background: white;
-      border-radius: 20px;
-      padding: 1rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border: 3px solid transparent;
-      transition: all 0.15s;
-    }
-    .pair-section:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    }
-    .pair-label {
-      text-align: center;
-      font-size: 1.1rem;
-      font-weight: bold;
-      color: #2C3E50;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-    .pair-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-    .pair-card {
-      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-      border-radius: 16px;
-      padding: 1rem 0.5rem;
-      text-align: center;
-      cursor: pointer;
-      border: 3px solid transparent;
-      transition: all 0.15s;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-    .pair-card:active {
-      transform: scale(0.95);
-      border-color: #FFD54F;
-    }
-    .pair-card .pair-emoji {
-      font-size: 3rem;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-    .pair-card .pair-name {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #2C3E50;
-    }
-    @media (max-width: 400px) {
-      .pair-cards {
-        grid-template-columns: 1fr;
-      }
-    }
-    
     /* Unified Card Style (like Animals) */
     .animal-card,
     .shape-card,
@@ -216,7 +150,8 @@
     .insect-card,
     .bird-card,
     .vegetable-card,
-    .expression-card {
+    .expression-card,
+    .pair-card {
       background: white; border-radius: 20px; padding: 1rem; text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid transparent;
       transition: all 0.15s;
@@ -1613,25 +1548,17 @@
       if (!grid) return;
       grid.innerHTML = '';
       oppositePairs.forEach(pair => {
-        const section = document.createElement('div');
-        section.className = 'pair-section';
-        const label = currentLang === 'id' ? pair.label : pair.labelEn;
-        section.innerHTML = `<div class="pair-label">${pair.icon} ${label}</div>`;
-        const cardsContainer = document.createElement('div');
-        cardsContainer.className = 'pair-cards';
         pair.items.forEach(item => {
-          const card = document.createElement('button');
+          const card = document.createElement('div');
           card.className = 'pair-card';
           const name = currentLang === 'id' ? item.name : item.en;
-          card.innerHTML = `<span class="pair-emoji">${pair.icon}</span><span class="pair-name">${name}</span>`;
+          card.innerHTML = `<span class="pair-emoji">${pair.icon}</span><div class="pair-name">${name}</div>`;
           card.addEventListener('click', () => {
             speak(name, currentLang);
             showCelebration(pair.icon);
           });
-          cardsContainer.appendChild(card);
+          grid.appendChild(card);
         });
-        section.appendChild(cardsContainer);
-        grid.appendChild(section);
       });
     }
     renderOppositePairs();
