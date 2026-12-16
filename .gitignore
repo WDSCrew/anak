@@ -1,0 +1,10 @@
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+node_modules/
+icons/node_modules/
+icons/package.json
+icons/package-lock.json
+icons/generate.mjs
+icons/generate.py

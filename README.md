@@ -1,12 +1,12 @@
 # Dunia Anak - Hafsya
 
-Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konsep — hewan, burung, buah, sayuran, transportasi, profesi, angka, warna, bentuk, keluarga, hijaiyah, ekspresi — lewat kartu emoji dengan suara dan animasi kegembiraan.
+Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konsep — hewan, burung, buah, sayuran, makanan, transportasi, profesi, angka, warna, bentuk, keluarga, hijaiyah, hewan laut, serangga, ekspresi — lewat kartu emoji dengan suara dan animasi kegembiraan.
 
-**Live:** https://anak.wdscrew.my.id
+**Live:** https://hafsya.wdscrew.my.id
 
 ## Fitur
 
-- **15 menu belajar** — total 289 item (lihat daftar di bawah)
+- **15 menu belajar** — total 288 item (lihat daftar di bawah)
 - **Suara asli** — setiap hewan/burung punya file MP3 asli (CC0 dari Internet Archive). Klik kartu → suara hewan/burung berbunyi.
 - **TTS** — nama kartu dibaca dengan Text-to-Speech (Indonesia/Inggris, tergantung pengubahan bahasa).
 - **Celebration emoji** — saat kartu ditekan, emoji tersebut muncul animasi.
@@ -32,8 +32,8 @@ Wortel, Broccoli, Jagung, Kentang, Tomat, Timun, Bawang Bombay, Bawang Putih, Se
 ### 🍚 Makanan (25 item)
 Nasi, Mie, Roti, Telur, Susu, Keju, Ayam Goreng, Daging, Ikan, Sup, Bubur, Pancake, Kue Kering, Kue, Es Krim, Donat, Sandwich, Burger, Pizza, Sosis, Salad, Teh, Jus, Siomay, Sate.
 
-### 🚌 Transportasi (34 item)
-Bus, Mobil, Taksi, SUV, Truk, Truk Besar, Motor, Sepeda, Skuter, Kereta Api, Kereta Cepat, MRT/LRT, Pesawat, Helikopter, Kapal, Perahu Layar, Speedboat, Perahu Motor, Roket, UFO, Motor Skuter, Traktor, Ambulans, Mobil Pemadam, Mobil Polisi, Mobil Van, Perahu (Canoe), Kapal Penumpang, Ferry, Kapal Besar, Perahu Penyeberangan, Gondola, Kereta Kabel, Kereta Terpandu.
+### 🚌 Transportasi (33 item)
+Bus, Mobil, Taksi, SUV, Truk, Truk Besar, Motor, Sepeda, Skuter, Kereta Api, Kereta Cepat, MRT/LRT, Pesawat, Helikopter, Kapal, Perahu Layar, Speedboat, Perahu Motor, Roket, UFO, Motor Skuter, Traktor, Ambulans, Mobil Pemadam, Mobil Polisi, Mobil Van, Perahu (Canoe), Kapal Penumpang, Ferry, Perahu Penyeberangan, Gondola, Kereta Kabel, Kereta Terpandu.
 
 ### 👨‍🏫 Profesi (20 item)
 Guru, Dokter, Koki, Polisi, Detektif, Pemadam Kebakaran, Tukang Bangunan, Petani, Seniman, Ilmuwan, Pilot, Astronot, Programmer, Hakim, Mekanik, Perawat, Pegawai Kantor, Pekerja Pabrik, Penyanyi, Aktor.
@@ -96,7 +96,7 @@ python3 -m http.server 8000
 
 Catatan: service worker & audio butuh HTTPS atau localhost. Untuk PWA install di HP, deploy via HTTPS (Cloudflare Pages).
 
-**Deploy otomatis:** push ke branch `main` → Cloudflare Pages otomatis build & deploy ke `anak.wdscrew.my.id`.
+**Deploy otomatis:** push ke branch `main` → Cloudflare Pages otomatis build & deploy ke `hafsya.wdscrew.my.id`.
 
 ## Kontribusi
 

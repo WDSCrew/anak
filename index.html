@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Dunia Anak - Main Bersama Hafsya</title>
+  <meta name="description" content="Main dan belajar bersama Hafsya: 15 menu belajar anak — hewan, warna, bentuk, buah-buahan, angka, keluarga, makanan, transportasi, hijaiyah, profesi, hewan laut, serangga, burung, sayur-sayuran, dan ekspresi dan perasaan.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dunia Anak - Main Bersama Hafsya">
+  <meta property="og:description" content="Main dan belajar bersama Hafsya: 15 menu belajar anak dengan kartu emoji, suara, dan animasi.">
+  <meta property="og:url" content="https://hafsya.wdscrew.my.id/">
+  <meta property="og:image" content="https://hafsya.wdscrew.my.id/icons/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dunia Anak - Main Bersama Hafsya">
+  <meta name="twitter:description" content="Main dan belajar bersama Hafsya: 15 menu belajar anak dengan kartu emoji, suara, dan animasi.">
+  <meta name="twitter:image" content="https://hafsya.wdscrew.my.id/icons/icon-512.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#FF69B4">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -740,7 +750,7 @@
       { emoji: '🚇', name: 'MRT/LRT', en: 'Subway' },
       { emoji: '✈️', name: 'Pesawat', en: 'Airplane' },
       { emoji: '🚁', name: 'Helikopter', en: 'Helicopter' },
-      { emoji: '⛴️', name: 'Kapal', en: 'Ship' },
+      { emoji: '🚢', name: 'Kapal', en: 'Ship' },
       { emoji: '⛵', name: 'Perahu Layar', en: 'Sailboat' },
       { emoji: '🚤', name: 'Speedboat', en: 'Speedboat' },
       { emoji: '🛥️', name: 'Perahu Motor', en: 'Motorboat' },
@@ -755,7 +765,6 @@
       { emoji: '🛶', name: 'Perahu', en: 'Canoe' },
       { emoji: '🛳️', name: 'Kapal Penumpang', en: 'Passenger Ship' },
       { emoji: '⛴️', name: 'Ferry', en: 'Ferry' },
-      { emoji: '🚢', name: 'Kapal Besar', en: 'Ship' },
       { emoji: '🚣', name: 'Perahu Penyeberangan', en: 'Rowboat' },
       { emoji: '🚡', name: 'Gondola', en: 'Aerial Tramway' },
       { emoji: '🚠', name: 'Kereta Kabel', en: 'Cable Car' },
@@ -1002,17 +1011,6 @@
         if (btn) btn.setAttribute('data-need-click', 'true');
         clearTimeout(timeoutId);
       });
-    }
-
-    function speak(text) {
-      if ('speechSynthesis' in window) {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'id-ID';
-        utter.rate = 0.9;
-        utter.pitch = 1.2;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(utter);
-      }
     }
 
     function showCelebration(emoji) {

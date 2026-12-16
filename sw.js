@@ -1,5 +1,5 @@
 // Service Worker for Dunia Anak PWA
-const CACHE_NAME = 'dunia-anak-v5';
+const CACHE_NAME = 'dunia-anak-v6';
 const ASSETS = [
   '/',
   '/index.html',
