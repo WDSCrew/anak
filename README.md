@@ -1,12 +1,12 @@
 # Dunia Anak - Hafsya
 
-Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konsep — hewan, burung, buah, sayuran, makanan, transportasi, profesi, angka, warna, bentuk, keluarga, hijaiyah, hewan laut, serangga, ekspresi, sambung kalimat — lewat kartu emoji dengan suara dan animasi kegembiraan.
+Situs belajar anak interaktif berbasis web (PWA) yang mengajarkan berbagai konsep — hewan, burung, buah, sayuran, makanan, transportasi, profesi, angka, warna, bentuk, keluarga, hijaiyah, hewan laut, serangga, ekspresi — lewat kartu emoji dengan suara dan animasi kegembiraan.
 
 **Live:** https://hafsya.wdscrew.my.id
 
 ## Fitur
 
-- **16 menu belajar** — total 309 item (lihat daftar di bawah)
+- **15 menu belajar** — total 288 item (lihat daftar di bawah)
 - **Suara asli** — setiap hewan/burung punya file MP3 asli (CC0 dari Internet Archive). Klik kartu → suara hewan/burung berbunyi.
 - **TTS** — nama kartu dibaca dengan Text-to-Speech (Indonesia/Inggris, tergantung pengubahan bahasa).
 - **Celebration emoji** — saat kartu ditekan, emoji tersebut muncul animasi.
@@ -48,10 +48,6 @@ Kupu-kupu, Lebah, Semut, Kumbang, Jangkrik, Belalang, Nyamuk, Siput, Laba-laba, 
 Senang, Sedih, Marah, Takut, Terkejut, Ngantuk, Sakit, Lapar, Mual, Keren, Minta Maaf, Suka, Bingung, Kesal, Malu, Baik, Terpesona, Tenang.
 
 
-
-
-### 🚂 Sambung Kalimat (21 item)
-Aku makan pisang, Ini apel enak, Aku suka jeruk, Ini anggur manis, Stroberi itu manis, Kucing minum susu, Anjing berlari cepat, Burung terbang tinggi, Ikan berenang di air, Kelinci melompat jauh, Mobil berjalan cepat, Aku tendang bola, Aku baca buku, Bulan bersinar terang, Susu itu enak, Kakak bermain bola, Aku berlari cepat, Ibu memasak nasi, Ayah menyapu lantai, Kakak membaca buku, Adik minum susu.
 
 ### ✍️ Hijaiyah (30 item)
 30 huruf Arab: Alif, Ba, Ta, Tsa, Jim, Ha, Kha, Dal, Dzal, Ra, Zay, Sin, Syin, Shad, Dhad, Tho, Dzo, Ain, Ghain, Fa, Qaf, Kaf, Lam, Mim, Nun, Waw, Ha, Lam Alif, Hamzah, Ya (disertai bentuk Arab dan transliterasi).
